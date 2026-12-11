@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 大阪親子 7 天行程手冊（2026/12/25–12/31）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            washi: '#FAF8F5',      // 日系和紙米白底色
+            ink: '#262524',        // 深炭黑文字
+            muted: '#6B6763',      // 暖灰輔助文字
+            terracotta: '#C85A32', // 陶土橘點綴
+            sage: '#4A6B5D',       // 柔和鼠尾草綠
+            cardbg: '#FFFFFF',
+            borderwarm: '#E6E0D6'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 隱藏水平捲軸但保留流暢滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 平滑收合動畫（使用 grid-template-rows 技巧實現流暢高度過渡） */
+    .collapsible-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.22s ease;
+      opacity: 0;
+    }
+    .collapsible-wrapper.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .collapsible-inner {
+      overflow: hidden;
+    }
+
+    /* 已完成卡片的視覺柔和化 */
+    .card-completed {
+      background-color: #F6F4F0;
+      border-color: #DCD6CC;
+    }
+    .card-completed .item-title {
+      text-decoration: line-through;
+      color: #8A857F;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-washi text-ink font-sans antialiased selection:bg-terracotta/20">
+
+  <!-- 緊湊型頂部導覽列 (Compact Sticky Header) -->
+  <header id="stickyHeader" class="bg-white/95 backdrop-blur-md border-b border-borderwarm sticky top-0 z-40 transition-shadow duration-200">
+    <div class="max-w-3xl mx-auto px-3 sm:px-4">
+
+      <!-- 模式 A：標準緊湊頂部列 (Standard Compact Header) -->
+      <div id="standardHeaderBar" class="py-2 flex items-center justify-between gap-2">
+        <!-- 左側精簡標題與副標 -->
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-bold text-ink truncate">
+              2026 大阪親子 7 日遊
+            </h1>
+            <span class="hidden sm:inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-terracotta/10 text-terracotta">
+              12/25–12/31
+            </span>
+          </div>
+          <p class="text-[11px] text-muted truncate">
+            2大2小(3y/5y)・Caption by Hyatt Namba
+          </p>
+        </div>
+
+        <!-- 右側精緻膠囊控制按鈕群 -->
+        <div class="flex items-center gap-1.5 shrink-0 no-print">
+          <!-- 年末休館提醒膠囊按鈕（預設收合） -->
+          <button
+            id="holidayAlertBtn"
+            type="button"
+            onclick="toggleHolidayAlert()"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/90 transition cursor-pointer"
+            title="點擊展開或收合年末休館提醒"
+          >
+            <span>⚠️</span>
+            <span>年末休館提醒</span>
+            <span id="holidayChevron" class="text-[10px] transition-transform duration-200">▾</span>
+          </button>
+
+          <!-- 最小化頂部面板 / 專注閱讀模式按鈕 -->
+          <button
+            type="button"
+            onclick="setHeaderMinimized(true)"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-washi hover:bg-borderwarm/60 text-ink border border-borderwarm transition cursor-pointer"
+            title="最小化頂部面板以最大化閱讀空間"
+          >
+            <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+            </svg>
+            <span class="hidden sm:inline">收合導覽</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 可收合：年末休館提醒橫幅（預設隱藏，點擊膠囊才展開） -->
+      <div id="holidayAlertDrawer" class="collapsible-wrapper no-print">
+        <div class="collapsible-inner">
+          <div class="mb-2 bg-amber-50/95 border border-amber-200 rounded-xl p-2.5 sm:p-3 text-xs text-amber-950 relative">
+            <button
+              type="button"
+              onclick="toggleHolidayAlert(false)"
+              aria-label="關閉年末休館提醒"
+              class="absolute top-2 right-2 w-6 h-6 rounded-full hover:bg-amber-200/60 flex items-center justify-center text-amber-800 text-xs cursor-pointer"
+            >
+              ✕
+            </button>
+            <p class="font-bold text-amber-900 mb-1 pr-6">📅 2026 年末年始休館分水嶺（本行程已全數精準避開）</p>
+            <ul class="space-y-1 text-[11px] sm:text-xs leading-relaxed text-amber-900/90">
+              <li>• <strong>Kids Plaza Osaka：</strong>12/28–1/2 休館 → 已安排於 <strong>12/27 (Day 3)</strong> 造訪。</li>
+              <li>• <strong>天王寺動物園：</strong>12/29–1/1 休園 → 已安排於 <strong>12/26 (Day 2)</strong> 造訪。</li>
+              <li>• <strong>大阪城天守閣：</strong>12/28–1/1 休館 → <strong>12/29 (Day 5)</strong> 改走免費開放的大阪城公園＆森之宮遊具。</li>
+              <li>• <strong>萬博紀念公園：</strong>12/25–12/30 延長開放至 21:00（12/31 休園）→ <strong>12/28 (Day 4)</strong> 純戶外探索。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 可收合：單排橫向分日導覽列（高度壓縮至 ~38px） -->
+      <div id="dayTabsDrawer" class="collapsible-wrapper is-open no-print">
+        <div class="collapsible-inner">
+          <nav
+            id="dayTabsContainer"
+            class="pb-2 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+            aria-label="行程天數切換"
+          >
+            <!-- 由 JS 動態生成 D1 ~ D7 + 全部 膠囊標籤 -->
+          </nav>
+        </div>
+      </div>
+
+      <!-- 模式 B：極簡懸浮狀態條（最小化或向下捲動時顯示，僅佔單行 ~40px） -->
+      <div id="minimizedHeaderBar" class="hidden py-1.5 flex items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="stepDay(-1)"
+            id="prevDayBtn"
+            aria-label="前一天"
+            class="w-7 h-7 rounded-full bg-washi hover:bg-borderwarm/70 border border-borderwarm flex items-center justify-center text-xs font-bold text-ink disabled:opacity-35 cursor-pointer"
+          >
+            ‹
+          </button>
+
+          <span id="minimizedDayLabel" class="text-xs sm:text-sm font-bold text-ink px-1.5">
+            Day 1 (12/25 週五)
+          </span>
+
+          <button
+            type="button"
+            onclick="stepDay(1)"
+            id="nextDayBtn"
+            aria-label="後一天"
+            class="w-7 h-7 rounded-full bg-washi hover:bg-borderwarm/70 border border-borderwarm flex items-center justify-center text-xs font-bold text-ink disabled:opacity-35 cursor-pointer"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleHolidayAlertFromMini()"
+            class="px-2 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer"
+            title="查看年末休館提醒"
+          >
+            ⚠️
+          </button>
+          <button
+            type="button"
+            onclick="setHeaderMinimized(false)"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-terracotta text-white hover:bg-terracotta/90 transition cursor-pointer"
+          >
+            <span>展開選單</span>
+            <span>▾</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主要行程可視閱讀區（最大化空間佔比） -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-3 pb-12">
+    <!-- 全部檢視模式提示條 -->
+    <div id="allViewBanner" class="hidden mb-3 px-3 py-2 rounded-xl bg-sage/10 border border-sage/25 text-sage text-xs flex items-center justify-between">
+      <span>📖 目前顯示 <strong>7 天完整行程總覽</strong></span>
+      <button type="button" onclick="selectDay(1)" class="underline font-semibold cursor-pointer">切回單日檢視</button>
+    </div>
+
+    <!-- 行程卡片列表容器 -->
+    <div id="itineraryContainer" class="space-y-6">
+      <!-- 由 JS 動態渲染 -->
+    </div>
+  </main>
+
+  <!-- 極簡頁尾 -->
+  <footer class="max-w-3xl mx-auto px-4 py-6 text-center text-[11px] text-muted border-t border-borderwarm/70">
+    <p>住宿基地：大阪難波凱悅嘉薈酒店（Caption by Hyatt Namba Osaka｜大阪市中央区日本橋2-7-5）</p>
+    <p class="mt-1">打勾進度會自動儲存於本機瀏覽器中，方便旅途中隨時核對。</p>
+  </footer>
+
+  <script>
+    /**
+     * 2026/12/25–12/31 大阪親子 7 天完整行程資料（已移除 NIFREL，萬博紀念公園純戶外探索）
+     */
+    const itineraryData = [
+      {
+        day: 1,
+        shortDate: "12/25",
+        fullDate: "12/25 週五",
+        title: "抵達大阪・難波空中花園適應日",
+        summary: "星宇 JX822 抵關西機場 → 難波進房 → Namba Parks 空中花園",
+        items: [
+          {
+            id: "d1-1",
+            time: "09:20–13:00",
+            title: "桃園機場 (TPE) → 關西機場 (KIX) → 難波飯店",
+            badge: "航班與進城",
+            badgeStyle: "bg-slate-100 text-slate-700",
+            desc: "搭乘星宇航空 JX822 抵達關西機場；轉乘南海電鐵至「南海難波站」，電梯出站步行約 7 分鐘至飯店寄放行李／辦理入住。",
+            hours: "南海電鐵特急 Rapi:t / 空港急行約 05:45–23:55",
+            cost: "Rapi:t 特急約 ¥1,450（約38分）／空港急行 ¥1,150（約50分）；學齡前幼兒免費",
+            transit: "關西機場站搭「南海電鐵」→「南海難波站」（全站電梯無障礙）步行 7 分",
+            origin: "Kansai International Airport",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "關西機場 → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          },
+          {
+            id: "d1-2",
+            time: "15:30–17:30",
+            title: "難波公園（Namba Parks）頂樓花園",
+            badge: "下午放電",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "9F Harappa Plaza 人造草坪讓 3 歲與 5 歲孩子安全跑跳放電，沿梯田式空中花園輕鬆散步適應環境。",
+            hours: "花園 10:00–24:00（商場 11:00–21:00）",
+            cost: "免費入場",
+            transit: "飯店步行約 8 分鐘，全館電梯無障礙",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Namba Parks",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → Namba Parks",
+            travelMode: "walking"
+          },
+          {
+            id: "d1-3",
+            time: "18:00–19:30",
+            title: "難波／道頓堀周邊晚餐",
+            badge: "親子晚餐",
+            badgeStyle: "bg-rose-100 text-rose-800",
+            desc: "選擇難波周邊親子友善餐廳，或直接於飯店一樓 Talk Shop 輕鬆用餐，首日不安排過度奔波。",
+            hours: "依各餐廳約 17:00–22:00",
+            cost: "餐飲自費",
+            transit: "Namba Parks 步行約 5–10 分鐘返回飯店周邊",
+            origin: "Namba Parks",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "Namba Parks → 大阪難波凱悅嘉薈酒店",
+            travelMode: "walking"
+          }
+        ]
+      },
+      {
+        day: 2,
+        shortDate: "12/26",
+        fullDate: "12/26 週六",
+        title: "天王寺動物園與天芝大草坪",
+        summary: "把握年末閉園前近距離看動物，午後大草坪奔跑＋回飯店午休",
+        items: [
+          {
+            id: "d2-1",
+            time: "09:30–12:30",
+            title: "天王寺動物園",
+            badge: "上午大行程",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "近距離看獅子、長頸鹿、北極熊與河馬，園區步道平坦、推車全程無障礙。",
+            hours: "09:30–17:00（16:00 最後入園；12/29–1/1 休園，今日正常開放）",
+            cost: "成人 ¥500、學齡前兒童免費",
+            transit: "日本橋站搭地鐵堺筋線直達「動物園前站」或「惠美須町站」（電梯出站步行約 5–8 分鐘，車程約 15 分鐘）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Tennoji Zoo",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 天王寺動物園",
+            travelMode: "transit"
+          },
+          {
+            id: "d2-2",
+            time: "12:30–15:00",
+            title: "天芝（TEN-SHIBA）草坪廣場午餐與自由奔跑",
+            badge: "午餐＋草地放電",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "天王寺公園入口大草坪野餐，或於周邊親子餐廳（附兒童椅與尿布台）享用午餐後自由奔跑。",
+            hours: "公園 07:00–22:00（餐廳依各店約 11:00–22:00）",
+            cost: "免費入園（餐飲自費）",
+            transit: "動物園新世界門或天芝門步行即達",
+            origin: "Tennoji Zoo",
+            destination: "Tennoji Park",
+            routeLabel: "天王寺動物園 → 天王寺公園",
+            travelMode: "walking"
+          },
+          {
+            id: "d2-3",
+            time: "15:30–19:30",
+            title: "飯店午休充電 ＆ 黑門市場／千日前周邊晚餐",
+            badge: "午休＋晚餐",
+            badgeStyle: "bg-rose-100 text-rose-800",
+            desc: "15:30–17:00 回飯店讓幼兒午睡充電；18:00 後步行 3–5 分鐘至黑門市場／千日前周邊享用晚餐。",
+            hours: "晚餐時段約 17:30–22:00",
+            cost: "地鐵成人 ¥190（幼兒免費）",
+            transit: "地鐵堺筋線直達回「日本橋站」（全程約 15 分鐘），晚餐步行約 3–5 分鐘",
+            origin: "Tennoji Park",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "天王寺公園 → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          }
+        ]
+      },
+      {
+        day: 3,
+        shortDate: "12/27",
+        fullDate: "12/27 週日",
+        title: "大阪兒童樂園與扇町公園放電日",
+        summary: "把握 12/28 閉館前最後一日暢玩室內樂園，午後接力戶外大滑梯",
+        items: [
+          {
+            id: "d3-1",
+            time: "09:30–13:00",
+            title: "大阪兒童樂園（Kids Plaza Osaka）",
+            badge: "上午大行程・全室內",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "5 層樓互動科學與角色扮演體驗館，專為學齡前與低年級設計，全館電梯推車友善。",
+            hours: "09:30–17:00（16:15 最後入館；⚠️ 12/28–1/2 休館，今日務必造訪）",
+            cost: "成人 ¥1,400、幼兒（3歲以上）¥500",
+            transit: "日本橋站搭地鐵堺筋線直達「扇町站」2號出口（電梯直達，車程約 18 分鐘）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Kids Plaza Osaka",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → Kids Plaza Osaka",
+            travelMode: "transit"
+          },
+          {
+            id: "d3-2",
+            time: "13:00–16:00",
+            title: "天神橋筋商店街午餐 ＆ 扇町公園遊具放電",
+            badge: "午餐＋戶外公園",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "13:00 步行 3 分鐘至天神橋筋商店街享用親子友善烏龍麵／定食；14:15 轉往緊鄰出口的扇町公園玩大型溜滑梯、攀爬架與草坪。",
+            hours: "扇町公園 24 小時開放；商店街餐廳約 11:00–20:00",
+            cost: "公園免費（餐飲自費）",
+            transit: "Kids Plaza 出口即達扇町公園與商店街",
+            origin: "Kids Plaza Osaka",
+            destination: "Ogimachi Park",
+            routeLabel: "Kids Plaza Osaka → 扇町公園",
+            travelMode: "walking"
+          },
+          {
+            id: "d3-3",
+            time: "16:30",
+            title: "返回難波飯店休息與晚餐",
+            badge: "返程休息",
+            badgeStyle: "bg-slate-100 text-slate-700",
+            desc: "免轉車一線直達回日本橋站，回飯店休息並於周邊輕鬆享用晚餐。",
+            hours: "堺筋線班次密集",
+            cost: "地鐵成人 ¥240（幼兒免費）",
+            transit: "扇町站搭地鐵堺筋線直達「日本橋站」（約 18 分鐘）",
+            origin: "Ogimachi Park",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "扇町公園 → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          }
+        ]
+      },
+      {
+        day: 4,
+        shortDate: "12/28",
+        fullDate: "12/28 週一",
+        title: "萬博紀念公園純戶外探索（已移除 NIFREL）",
+        summary: "太陽之塔外觀＋懸空通道＋大型滾輪滑梯，午後 EXPOCITY 親子休憩",
+        items: [
+          {
+            id: "d4-1",
+            time: "09:30–13:30",
+            title: "萬博紀念公園（純戶外自然文化園）",
+            badge: "上午大行程・純戶外",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "觀賞太陽之塔外觀、漫步懸空通道（Aerial Promenade），並讓孩子在 Wakuwaku 池塘冒險遊具與滾輪滑梯盡情放電（已移除 NIFREL）。",
+            hours: "09:30–17:00（16:30 最後入園；12/25–12/30 夜間燈光延長至 21:00，12/31 休園）",
+            cost: "成人 ¥260、中小學生 ¥80、學齡前兒童免費",
+            transit: "日本橋站搭地鐵堺筋線直通阪急千里線至「山田站」，轉乘大阪單軌電車至「萬博紀念公園站」（全程約 55–60 分鐘，車站與天橋均有電梯）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Expo '70 Commemorative Park",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 萬博紀念公園",
+            travelMode: "transit"
+          },
+          {
+            id: "d4-2",
+            time: "13:30–15:30",
+            title: "EXPOCITY 商場親子午餐與休憩",
+            badge: "午餐與休憩",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "商場 3F 設有完整哺乳室、親子廁所與兒童餐區，推車動線寬敞舒適（純用餐與商場散步，不進 NIFREL）。",
+            hours: "美食街 11:00–21:00（商場 10:00–20:00）",
+            cost: "免費入場（餐飲自費）",
+            transit: "公園中央口過天橋步行約 5 分鐘（天橋設有電梯）",
+            origin: "Expo '70 Commemorative Park",
+            destination: "LaLaport EXPOCITY",
+            routeLabel: "萬博紀念公園 → EXPOCITY",
+            travelMode: "walking"
+          },
+          {
+            id: "d4-3",
+            time: "16:00",
+            title: "返回難波飯店休息與自由逛街",
+            badge: "返程休息",
+            badgeStyle: "bg-slate-100 text-slate-700",
+            desc: "搭單軌電車轉阪急／地鐵返回難波休息，傍晚彈性安排心齋橋或難波周邊採買。",
+            hours: "車程約 55–60 分鐘",
+            cost: "單軌＋阪急／地鐵成人約 ¥680（幼兒免費）",
+            transit: "萬博紀念公園站搭單軌電車至山田站，轉阪急千里線直通堺筋線回「日本橋站」",
+            origin: "LaLaport EXPOCITY",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "EXPOCITY → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          }
+        ]
+      },
+      {
+        day: 5,
+        shortDate: "12/29",
+        fullDate: "12/29 週二",
+        title: "大阪城公園戶外漫步與遊園小火車",
+        summary: "森之宮遊具放電＋搭乘 Road Train 小火車，午後心齋橋／道頓堀散步",
+        items: [
+          {
+            id: "d5-1",
+            time: "09:30–12:30",
+            title: "大阪城公園 ＆ 森之宮兒童遊樂場",
+            badge: "上午大行程",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "天守閣 12/28–1/1 休館，改走戶外護城河步道仰望天守閣、大草坪與森之宮遊具區放電，並可搭乘付費 Road Train 遊園小火車省力移動。",
+            hours: "公園 24 小時開放（Road Train 約 09:30–17:00）",
+            cost: "入園免費（Road Train 單程成人 ¥400、4歲以上兒童 ¥200、3歲以下免費）",
+            transit: "日本橋站搭地鐵堺筋線至「堺筋本町站」，轉乘中央線至「森之宮站」（電梯出站即達遊具區，車程約 23 分鐘）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Osaka Castle Park",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 大阪城公園",
+            travelMode: "transit"
+          },
+          {
+            id: "d5-2",
+            time: "12:30–14:30",
+            title: "JO-TERRACE OSAKA 親子午餐與午茶休憩",
+            badge: "園區旁午餐",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "園區入口旁複合式餐飲廣場，走道寬敞適合推車停放，多間日式定食、咖啡廳與簡餐可選。",
+            hours: "11:00–22:00（依各店）",
+            cost: "餐飲自費",
+            transit: "大阪城公園站／森之宮方向步行約 8–10 分鐘",
+            origin: "Osaka Castle Park",
+            destination: "JO-TERRACE OSAKA",
+            routeLabel: "大阪城公園 → JO-TERRACE OSAKA",
+            travelMode: "walking"
+          },
+          {
+            id: "d5-3",
+            time: "15:00",
+            title: "返回難波飯店午休，傍晚心齋橋／道頓堀散步晚餐",
+            badge: "午休＋傍晚逛街",
+            badgeStyle: "bg-rose-100 text-rose-800",
+            desc: "下午回飯店小憩，傍晚於平坦有頂棚的心齋橋／道頓堀商店街輕鬆散步與享用晚餐。",
+            hours: "商店街店舖約 11:00–21:00",
+            cost: "地鐵成人 ¥240（幼兒免費）",
+            transit: "大阪商務園區站搭長堀鶴見綠地線至「長堀橋站」轉堺筋線回「日本橋站」（約 15 分鐘）",
+            origin: "JO-TERRACE OSAKA",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "JO-TERRACE OSAKA → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          }
+        ]
+      },
+      {
+        day: 6,
+        shortDate: "12/30",
+        fullDate: "12/30 週三",
+        title: "海遊館或天保山港灣區（室內外彈性雨備日）",
+        summary: "世界最大級水族館全程坡道推車直達，午後摩天輪＋難波採買伴手禮",
+        items: [
+          {
+            id: "d6-1",
+            time: "10:00–13:00",
+            title: "大阪海遊館（Kaiyukan）",
+            badge: "上午大行程・年末無休",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "世界最大級水族館，全館螺旋式無障礙緩坡設計，推車可一路推到底近距離看鯨鯊與企鵝（年末無休，建議提前線上購票指定時段）。",
+            hours: "09:30–20:00（19:00 最後入館）",
+            cost: "成人 ¥2,700、幼兒（3–6歲）¥700、2歲以下免費",
+            transit: "難波站搭地鐵御堂筋線至「本町站」，轉乘中央線至「大阪港站」1號出口（電梯出站步行約 5 分鐘，車程約 30 分鐘）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Osaka Aquarium Kaiyukan",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 海遊館",
+            travelMode: "transit"
+          },
+          {
+            id: "d6-2",
+            time: "13:00–15:30",
+            title: "天保山 Market Place 午餐 ＆ 天保山大摩天輪",
+            badge: "午餐＋港灣體驗",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "於商場內「浪花美食橫丁」或親子餐廳享用午餐，視孩子體力搭乘大摩天輪俯瞰大阪港美景。",
+            hours: "商場 11:00–20:00、摩天輪 10:00–22:00",
+            cost: "摩天輪 3 歲以上 ¥900（2歲以下免費）",
+            transit: "海遊館旁步行 2 分鐘即達",
+            origin: "Osaka Aquarium Kaiyukan",
+            destination: "Tempozan Marketplace",
+            routeLabel: "海遊館 → 天保山Market Place",
+            travelMode: "walking"
+          },
+          {
+            id: "d6-3",
+            time: "16:00",
+            title: "返回難波飯店整理行李與採買伴手禮",
+            badge: "最後採買",
+            badgeStyle: "bg-rose-100 text-rose-800",
+            desc: "返回難波高島屋／難波 City 採買伴手禮，並回飯店整理行李為明日返台做準備。",
+            hours: "百貨／商場約 10:00–20:00",
+            cost: "地鐵成人 ¥290（幼兒免費）",
+            transit: "大阪港站搭中央線至本町站轉御堂筋線回「難波站」（約 30 分鐘）",
+            origin: "Tempozan Marketplace",
+            destination: "Caption by Hyatt Namba Osaka",
+            routeLabel: "天保山Market Place → 大阪難波凱悅嘉薈酒店",
+            travelMode: "transit"
+          }
+        ]
+      },
+      {
+        day: 7,
+        shortDate: "12/31",
+        fullDate: "12/31 週四",
+        title: "黑門市場晨間巡禮・返程日",
+        summary: "飯店旁黑門市場晨間吃草莓與玉子燒 → 10:00 退房赴關西機場返台",
+        items: [
+          {
+            id: "d7-1",
+            time: "08:30–09:45",
+            title: "黑門市場晨間散步與早餐採買",
+            badge: "晨間巡禮",
+            badgeStyle: "bg-orange-100 text-orange-800",
+            desc: "飯店步行 2 分鐘即達，趁早避開採買人潮，品嚐現煎玉子燒、日本草莓與現烤海鮮。",
+            hours: "約 08:00–17:00（各店不同，12/31 許多生鮮店上午仍營業）",
+            cost: "免費逛街（餐飲自費）",
+            transit: "飯店出門步行約 2 分鐘",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Kuromon Ichiba Market",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 黑門市場",
+            travelMode: "walking"
+          },
+          {
+            id: "d7-2",
+            time: "10:00–11:00",
+            title: "飯店退房 ＆ 前往關西國際機場",
+            badge: "退房與機場接駁",
+            badgeStyle: "bg-slate-100 text-slate-700",
+            desc: "10:00 退房步行約 7 分鐘至南海難波站，搭乘南海電鐵特急 Rapi:t 前往關西機場，於 11:00 前抵達機場辦理報到與推車托運。",
+            hours: "Rapi:t 特急班次約每 30 分鐘一班",
+            cost: "Rapi:t 特急成人約 ¥1,450（幼兒免費）",
+            transit: "南海難波站搭「南海電鐵特急 Rapi:t」直達關西機場（車程約 38 分鐘）",
+            origin: "Caption by Hyatt Namba Osaka",
+            destination: "Kansai International Airport",
+            routeLabel: "大阪難波凱悅嘉薈酒店 → 關西國際機場",
+            travelMode: "transit"
+          },
+          {
+            id: "d7-3",
+            time: "13:00–15:15",
+            title: "關西機場 (KIX) → 桃園機場 (TPE)",
+            badge: "平安返台",
+            badgeStyle: "bg-emerald-100 text-emerald-800",
+            desc: "搭乘星宇航空 JX823 平安返回溫暖的家，結束愉快的 2026 大阪親子冬日之旅！",
+            hours: "13:00 起飛 → 15:15 抵達桃園機場",
+            cost: "已購機票",
+            transit: "關西機場第一航廈登機",
+            origin: "Kansai International Airport",
+            destination: "Taiwan Taoyuan International Airport",
+            routeLabel: "關西機場 (KIX) → 桃園機場 (TPE)",
+            travelMode: "transit"
+          }
+        ]
+      }
+    ];
+
+    // 狀態管理
+    let activeDay = 1; // 1~7 為單日，0 為全部展開
+    let isHolidayOpen = false; // 年末休館提醒預設為收合（最小化）
+    let isHeaderMinimized = false; // 頂部面板是否處於最小化狀態
+    let manualOverride = false; // 使用者是否手動切換了收合狀態
+    let completedMap = {};
+
+    // 從 localStorage 讀取已完成勾選紀錄
+    try {
+      const saved = localStorage.getItem("osaka_2026_completed");
+      if (saved) completedMap = JSON.parse(saved);
+    } catch (e) {
+      completedMap = {};
+    }
+
+    /**
+     * 產生標準 Google Maps 導航網址（預設大眾運輸 transit，手機直接喚起 App）
+     */
+    function buildGoogleMapsUrl(item) {
+      const base = "https://www.google.com/maps/dir/?api=1";
+      const params = new URLSearchParams({
+        origin: item.origin,
+        destination: item.destination,
+        travelmode: "transit"
+      });
+      return `${base}&${params.toString()}`;
+    }
+
+    /**
+     * 切換「年末休館提醒」抽屜展開/收合
+     */
+    function toggleHolidayAlert(forceState) {
+      isHolidayOpen = typeof forceState === "boolean" ? forceState : !isHolidayOpen;
+      const drawer = document.getElementById("holidayAlertDrawer");
+      const btn = document.getElementById("holidayAlertBtn");
+      const chevron = document.getElementById("holidayChevron");
+
+      if (isHolidayOpen) {
+        drawer.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+        chevron.style.transform = "rotate(180deg)";
+      } else {
+        drawer.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+        chevron.style.transform = "rotate(0deg)";
+      }
+    }
+
+    /**
+     * 從極簡狀態列點擊「⚠️」時，先展開頂部面板並開啟年休提醒
+     */
+    function toggleHolidayAlertFromMini() {
+      setHeaderMinimized(false);
+      toggleHolidayAlert(true);
+    }
+
+    /**
+     * 設定頂部導覽面板最小化 / 展開（專注閱讀模式）
+     */
+    function setHeaderMinimized(minimized, isAutoScroll = false) {
+      if (!isAutoScroll) {
+        manualOverride = true;
+      }
+      isHeaderMinimized = minimized;
+
+      const standardBar = document.getElementById("standardHeaderBar");
+      const tabsDrawer = document.getElementById("dayTabsDrawer");
+      const minimizedBar = document.getElementById("minimizedHeaderBar");
+      const stickyHeader = document.getElementById("stickyHeader");
+
+      if (minimized) {
+        // 最小化時同時收合年休提醒抽屜，確保只佔單行極簡高度
+        if (isHolidayOpen) toggleHolidayAlert(false);
+        standardBar.classList.add("hidden");
+        tabsDrawer.classList.remove("is-open");
+        minimizedBar.classList.remove("hidden");
+        stickyHeader.classList.add("shadow-sm");
+        updateMinimizedBarUI();
+      } else {
+        standardBar.classList.remove("hidden");
+        tabsDrawer.classList.add("is-open");
+        minimizedBar.classList.add("hidden");
+        stickyHeader.classList.remove("shadow-sm");
+      }
+    }
+
+    /**
+     * 更新極簡狀態列的當前日期與前後日按鈕狀態
+     */
+    function updateMinimizedBarUI() {
+      const label = document.getElementById("minimizedDayLabel");
+      const prevBtn = document.getElementById("prevDayBtn");
+      const nextBtn = document.getElementById("nextDayBtn");
+
+      if (activeDay === 0) {
+        label.textContent = "全部 7 天總覽 (12/25–12/31)";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+      } else {
+        const dayObj = itineraryData.find((d) => d.day === activeDay);
+        label.textContent = `Day ${dayObj.day} (${dayObj.fullDate})`;
+        prevBtn.disabled = activeDay <= 1;
+        nextBtn.disabled = activeDay >= 7;
+      }
+    }
+
+    /**
+     * 在最小化模式下透過 ‹ › 快速切換前後一天
+     */
+    function stepDay(delta) {
+      if (activeDay === 0) return;
+      const next = activeDay + delta;
+      if (next >= 1 && next <= 7) {
+        activeDay = next;
+        updateMinimizedBarUI();
+        renderTabs();
+        renderItinerary();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /**
+     * 切換行程完成打勾狀態
+     */
+    function toggleItemCompleted(itemId) {
+      completedMap[itemId] = !completedMap[itemId];
+      try {
+        localStorage.setItem("osaka_2026_completed", JSON.stringify(completedMap));
+      } catch (e) {}
+      renderItinerary();
+    }
+
+    /**
+     * 渲染緊湊單排分日膠囊標籤（高度壓縮至 ~38px 以內）
+     */
+    function renderTabs() {
+      const container = document.getElementById("dayTabsContainer");
+      const dayButtons = itineraryData
+        .map((d) => {
+          const isSelected = activeDay === d.day;
+          return `
+            <button
+              type="button"
+              onclick="selectDay(${d.day})"
+              class="shrink-0 h-8 px-2.5 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1 border ${
+                isSelected
+                  ? "bg-terracotta text-white border-terracotta shadow-2xs"
+                  : "bg-washi text-ink border-borderwarm hover:bg-borderwarm/60"
+              }"
+            >
+              <span>D${d.day}</span>
+              <span class="text-[11px] font-normal ${isSelected ? "text-white/90" : "text-muted"}">${d.shortDate}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const isAllSelected = activeDay === 0;
+      const allBtn = `
+        <button
+          type="button"
+          onclick="selectDay(0)"
+          class="shrink-0 h-8 px-2.5 rounded-full text-xs font-semibold transition cursor-pointer inline-flex items-center border ${
+            isAllSelected
+              ? "bg-sage text-white border-sage shadow-2xs"
+              : "bg-washi text-sage border-sage/30 hover:bg-sage/10"
+          }"
+        >
+          全部
+        </button>
+      `;
+
+      container.innerHTML = dayButtons + allBtn;
+    }
+
+    /**
+     * 選擇特定天數（1~7）或全部（0）
+     */
+    function selectDay(dayNum) {
+      activeDay = dayNum;
+      renderTabs();
+      renderItinerary();
+      updateMinimizedBarUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * 渲染單日行程區塊
+     */
+    function renderDayBlock(dayObj) {
+      const cardsHtml = dayObj.items
+        .map((item) => {
+          const isDone = !!completedMap[item.id];
+          const mapsUrl = buildGoogleMapsUrl(item);
+
+          return `
+            <article class="rounded-2xl border border-borderwarm p-3.5 sm:p-4 transition duration-200 ${
+              isDone ? "card-completed" : "bg-cardbg shadow-2xs hover:border-terracotta/40"
+            }">
+              <!-- 頂部：核取框 + 時間 + 標題 + 分類標籤 -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <label class="mt-0.5 shrink-0 cursor-pointer select-none" title="標記此行程已完成">
+                    <input
+                      type="checkbox"
+                      ${isDone ? "checked" : ""}
+                      onchange="toggleItemCompleted('${item.id}')"
+                      class="w-4 h-4 rounded accent-sage cursor-pointer"
+                    />
+                  </label>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                      <span class="font-mono text-xs font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-md">
+                        ${item.time}
+                      </span>
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${item.badgeStyle}">
+                        ${item.badge}
+                      </span>
+                    </div>
+                    <h3 class="item-title text-sm sm:text-base font-bold text-ink leading-snug mt-1">
+                      ${item.title}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 精簡重點說明 -->
+              <p class="mt-2 text-xs sm:text-[13px] text-ink/85 leading-relaxed pl-6.5">
+                ${item.desc}
+              </p>
+
+              <!-- 營業時間、門票與大眾運輸資訊 -->
+              <div class="mt-2.5 pl-6.5 space-y-1.5 text-xs border-t border-borderwarm/60 pt-2.5">
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0 text-muted font-medium w-16">🕒 時間</span>
+                  <span class="text-ink/90">${item.hours}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0 text-muted font-medium w-16">🎟️ 費用</span>
+                  <span class="text-ink/90">${item.cost}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0 text-muted font-medium w-16">🚇 交通</span>
+                  <span class="text-ink/90">${item.transit}</span>
+                </div>
+              </div>
+
+              <!-- 底部：Google Maps 起訖路線與一鍵開啟按鈕 -->
+              <div class="mt-3 pl-6.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-dashed border-borderwarm">
+                <span class="text-[11px] font-medium text-muted truncate">
+                  📍 ${item.routeLabel}
+                </span>
+                <a
+                  href="${mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage hover:bg-sage/90 text-white text-xs font-semibold transition self-start sm:self-auto"
+                >
+                  <span>🗺️ Google Maps 導航</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        <section>
+          <!-- 當日精簡標題列 -->
+          <div class="mb-2.5 px-0.5 flex flex-wrap items-baseline justify-between gap-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-terracotta text-white text-xs font-bold">
+                DAY ${dayObj.day}
+              </span>
+              <span class="text-xs font-semibold text-terracotta">${dayObj.fullDate}</span>
+              <h2 class="text-base sm:text-lg font-bold text-ink">${dayObj.title}</h2>
+            </div>
+            <p class="text-[11px] text-muted">${dayObj.summary}</p>
+          </div>
+
+          <!-- 行程卡片列表 -->
+          <div class="space-y-2.5">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * 渲染主畫面內容
+     */
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      const allBanner = document.getElementById("allViewBanner");
+
+      if (activeDay === 0) {
+        allBanner.classList.remove("hidden");
+        container.innerHTML = itineraryData.map(renderDayBlock).join("");
+      } else {
+        allBanner.classList.add("hidden");
+        const dayObj = itineraryData.find((d) => d.day === activeDay) || itineraryData[0];
+        container.innerHTML = renderDayBlock(dayObj);
+      }
+    }
+
+    /**
+     * 監聽視窗捲動：向下捲動超過 110px 自動最小化頂部面板，回到頂端自動恢復
+     */
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          const y = window.scrollY;
+          if (!manualOverride) {
+            if (y > 110 && !isHeaderMinimized) {
+              setHeaderMinimized(true, true);
+            } else if (y <= 40 && isHeaderMinimized) {
+              setHeaderMinimized(false, true);
+            }
+          } else if (y === 0) {
+            // 回到最頂端時重置手動覆寫鎖定
+            manualOverride = false;
+          }
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    // 初始化
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTabs();
+      renderItinerary();
+      updateMinimizedBarUI();
+    });
+  </script>
+</body>
+</html>
