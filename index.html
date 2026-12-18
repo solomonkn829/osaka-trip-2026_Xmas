@@ -9,7 +9,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>2026 大阪＆神戶親子 7 天冬日旅遊手冊</title>
+  <title>大阪旅遊手冊</title>
   <style>
     :root {
       --bg: #fdfaf5;
@@ -40,77 +40,43 @@
     header {
       background: linear-gradient(135deg, #b84a33 0%, #c8553d 60%, #d97642 100%);
       color: #fff;
-      padding: 24px 18px 20px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 6px 20px rgba(184, 74, 51, 0.22);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .header-badge {
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(4px);
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(184, 74, 51, 0.2);
     }
 
     header h1 {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      margin: 0;
     }
 
-    header p {
-      font-size: 13px;
-      opacity: 0.94;
-    }
-
-    .info-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-      background: rgba(0,0,0,0.14);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-    }
-
-    .info-strip strong { display: block; font-size: 11px; opacity: 0.85; font-weight: 500; }
-
-    /* Sticky Tabs */
+    /* Sticky Horizontal Scroll Tabs */
     .tabs {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(253, 250, 245, 0.95);
+      background: rgba(253, 250, 245, 0.96);
       backdrop-filter: blur(8px);
       display: flex;
+      flex-wrap: nowrap;
       gap: 6px;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
-      flex: 1;
-      min-width: fit-content;
+      flex: 0 0 auto;
       white-space: nowrap;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text-muted);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 22px;
       font-size: 13px;
       font-weight: 600;
@@ -123,6 +89,18 @@
       color: #fff;
       border-color: var(--primary);
       box-shadow: 0 3px 10px rgba(200, 85, 61, 0.25);
+    }
+
+    .tab-btn.checklist-tab {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .tab-btn.checklist-tab.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+      box-shadow: 0 3px 10px rgba(45, 90, 76, 0.25);
     }
 
     .container {
@@ -161,6 +139,7 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow);
       overflow: hidden;
+      scroll-margin-top: 62px;
     }
 
     .day-header {
@@ -243,14 +222,6 @@
       margin-bottom: 8px;
     }
 
-    .meal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
     .tag {
       display: inline-block;
       font-size: 11px;
@@ -291,33 +262,6 @@
       border: 1px solid #e6c5bc;
       border-radius: 8px;
       text-decoration: none;
-    }
-
-    /* Overview Table */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 10px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      background: #f5efe6;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
     }
 
     /* Checklist */
@@ -416,38 +360,24 @@
 <body>
 
 <header>
-  <div class="badge-row">
-    <span class="header-badge">2026/12/25 – 12/31</span>
-    <span class="header-badge">2大2小 (3.5歲＆5歲)</span>
-    <span class="header-badge">可折疊推車</span>
-  </div>
-  <h1>🇯🇵 大阪＆神戶親子 7 天冬日手冊</h1>
-  <p>Caption by Hyatt Namba Osaka（連住 6 晚）</p>
-  <div class="info-strip">
-    <div><strong>去程航班</strong>TPE 09:20 → KIX 12:50</div>
-    <div><strong>回程航班</strong>KIX 14:00 → TPE 16:15</div>
-  </div>
+  <h1>大阪旅遊手冊</h1>
 </header>
 
-<nav class="tabs">
-  <button class="tab-btn active" onclick="switchTab('itinerary', this)">📅 每日行程＆三餐</button>
-  <button class="tab-btn" onclick="switchTab('overview', this)">🗺️ 總覽＆吃到飽分配</button>
-  <button class="tab-btn" onclick="switchTab('checklist', this)">✅ 出發前清單</button>
+<nav class="tabs" id="top-tabs">
+  <button class="tab-btn active" onclick="jumpToDay(0, this)">12/25</button>
+  <button class="tab-btn" onclick="jumpToDay(1, this)">12/26</button>
+  <button class="tab-btn" onclick="jumpToDay(2, this)">12/27</button>
+  <button class="tab-btn" onclick="jumpToDay(3, this)">12/28</button>
+  <button class="tab-btn" onclick="jumpToDay(4, this)">12/29</button>
+  <button class="tab-btn" onclick="jumpToDay(5, this)">12/30</button>
+  <button class="tab-btn" onclick="jumpToDay(6, this)">12/31</button>
+  <button class="tab-btn checklist-tab" onclick="switchTab('checklist', this)">✅ 出發前清單</button>
 </nav>
 
 <main class="container">
 
   <!-- TAB 1: ITINERARY -->
   <section id="tab-itinerary" class="tab-panel active">
-    <div class="rule-card">
-      <h3>🍽️ 最終餐飲與行程原則</h3>
-      <ul>
-        <li>全程<strong>不排大阪燒</strong>，拉麵順位往後（僅保留兒童友善餐廳式座位）。</li>
-        <li>吃到飽總量管制：<strong>2 餐火鍋／壽喜燒</strong>（Day 2、Day 4 晚餐）＋ <strong>2 餐燒肉</strong>（Day 3、Day 5 晚餐）。</li>
-        <li>每個正餐時段皆提供 <strong>3 種選項</strong>（含 1 間大阪／神戶當地特色餐廳）。</li>
-      </ul>
-    </div>
-
     <div id="days-container">
       <div class="day-card open" id="day-card-0">
         <button class="day-header" onclick="toggleDay(0)">
@@ -896,76 +826,7 @@
     </div>
   </section>
 
-  <!-- TAB 2: OVERVIEW -->
-  <section id="tab-overview" class="tab-panel">
-    <div class="rule-card">
-      <h3>🎯 吃到飽配額追蹤（已定案）</h3>
-      <ul>
-        <li><strong>火鍋／壽喜燒 (2/2)：</strong>Day 2 晚餐（涮乃葉）、Day 4 晚餐（しゃぶ菜／溫野菜）</li>
-        <li><strong>燒肉吃到飽 (2/2)：</strong>Day 3 晚餐（國產牛あぶりや）、Day 5 晚餐（燒肉王／One Karubi）</li>
-        <li><strong>首日指定：</strong>Day 1 晚餐首推 Costco 門真店 Sushi Value</li>
-      </ul>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>日期</th>
-            <th>上午核心景點</th>
-            <th>午餐首推</th>
-            <th>晚餐首推</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>12/25 (五)</strong><br>Day 1</td>
-            <td>抵達關西 → Costco 門真＆LaLaport</td>
-            <td>— (機上/抵達)</td>
-            <td><strong>Costco Sushi Value</strong></td>
-          </tr>
-          <tr>
-            <td><strong>12/26 (六)</strong><br>Day 2</td>
-            <td>Kids Plaza Osaka</td>
-            <td>北極星蛋包飯</td>
-            <td><strong>涮乃葉火鍋 (1/2)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>12/27 (日)</strong><br>Day 3</td>
-            <td>浜寺公園交通遊園</td>
-            <td>堺市星鰻飯／自由軒</td>
-            <td><strong>國產牛あぶりや (1/2)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>12/28 (一)</strong><br>Day 4</td>
-            <td>天王寺動物園</td>
-            <td>天芝餐廳／八重勝炸串</td>
-            <td><strong>しゃぶ菜／溫野菜 (2/2)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>12/29 (二)</strong><br>Day 5</td>
-            <td>神戶麵包超人博物館</td>
-            <td>神戶洋食 觀音屋</td>
-            <td><strong>燒肉王／One Karubi (2/2)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>12/30 (三)</strong><br>Day 6</td>
-            <td>Harvest Hill＆森林家族公園</td>
-            <td>園區窯烤披薩＆香腸</td>
-            <td>難波高島屋／心齋橋特色</td>
-          </tr>
-          <tr>
-            <td><strong>12/31 (四)</strong><br>Day 7</td>
-            <td>黑門市場早餐 → 返台</td>
-            <td>黑門三平／丸善和牛<br>(機場：551／烏龍麵)</td>
-            <td>— (16:15 抵台)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- TAB 3: CHECKLIST -->
+  <!-- TAB 2: CHECKLIST -->
   <section id="tab-checklist" class="tab-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <strong style="font-size:14px;">準備進度</strong>
@@ -1286,11 +1147,28 @@
     });
   }
 
+  function jumpToDay(idx, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-itinerary").classList.add("active");
+    btn.classList.add("active");
+    btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+    const card = document.getElementById("day-card-" + idx);
+    if (card) {
+      card.classList.add("open");
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  }
+
   function switchTab(name, btn) {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + name).classList.add("active");
     btn.classList.add("active");
+    btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
