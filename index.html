@@ -109,6 +109,52 @@
       padding: 14px;
     }
 
+    /* Closure Summary Table */
+    .closure-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .closure-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .closure-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .closure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 540px;
+    }
+    .closure-table th, .closure-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .closure-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .closure-table tr:last-child td {
+      border-bottom: none;
+    }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
 
@@ -116,20 +162,6 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    /* Alert Card */
-    .rule-card {
-      background: var(--accent-light);
-      border: 1px solid #ebd29b;
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-    }
-    .rule-card h3 { font-size: 14px; color: #8c6216; margin-bottom: 6px; }
-    .rule-card ul { padding-left: 18px; }
-    .rule-card li { margin-bottom: 3px; }
 
     /* Day Card Accordion */
     .day-card {
@@ -247,6 +279,12 @@
       font-size: 12.5px;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .meal-meta {
+      font-size: 11.5px;
+      color: var(--secondary);
+      margin-top: 4px;
     }
 
     .map-btn {
@@ -376,6 +414,32 @@
 
 <main class="container">
 
+    <section class="closure-card" id="closure-table-section" aria-label="年末景點開放與關閉整理表">
+      <h2>📅 年末景點開放／關閉整理表（2026/12/25–12/31）</h2>
+      <div class="closure-note">出發前請再以各官方公告為準；以下整理每日主要景點於年末年始的營業狀態與備註。</div>
+      <div class="table-wrap">
+        <table class="closure-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>景點／地點</th>
+              <th>年末營業狀態</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>12/25 (五)</td><td>Costco 門真倉庫店 / LaLaport 門真</td><td>正常營業（依門市公告，建議出發前確認）</td><td>確認電子會員卡</td></tr>
+            <tr><td>12/26 (六)</td><td>Kids Plaza Osaka</td><td>原則營業（12/29–1/4 年末年始休館可能性高，請以官網為準）</td><td>室內放電首選</td></tr>
+            <tr><td>12/27 (日)</td><td>浜寺公園交通遊園</td><td>原則營業（12/29–1/3 年末年始休園可能性高，請以官網為準）</td><td>備妥 ¥100 硬幣</td></tr>
+            <tr><td>12/28 (一)</td><td>天王寺動物園</td><td>原則營業（12/29–1/1 年末年始休園）</td><td>3 歲＆5 歲免費</td></tr>
+            <tr><td>12/29 (二)</td><td>神戶麵包超人博物館</td><td>⚠️ 需確認年末年始營業日（部分時段或 12/31–1/1 調整）</td><td>需提前預約購票</td></tr>
+            <tr><td>12/30 (三)</td><td>Harvest Hill</td><td>⚠️ 需確認年末年始營業日（12/31–1/1 休園可能性高）</td><td>留意末班巴士</td></tr>
+            <tr><td>12/31 (四)</td><td>黑門市場 / 關西機場</td><td>⚠️ 年末市集多半早收或部分攤位休息（建議 09:30 前前往）</td><td>10:30 退房、14:00 起飛</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   <!-- TAB 1: ITINERARY -->
   <section id="tab-itinerary" class="tab-panel active">
     <div id="days-container">
@@ -390,7 +454,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             KIX 關西機場 → 南海難波站寄放/入住 → 前往 Costco 門真倉庫店＆LaLaport 門真採買<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Costco+Kadoma+Warehouse" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -401,20 +465,23 @@
                 <span class="tag tag-star">首推指定</span>
                 <span class="meal-name">Costco 門真倉庫店 Sushi Value 壽司＆熟食吧</span>
                 <div class="meal-desc">新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Costco%20Kadoma%20Warehouse" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 賣場內熟食區（依倉庫評價參考）</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Costco%20%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
                 <span class="meal-name">LaLaport 門真 大阪名物炸串・章魚燒</span>
                 <div class="meal-desc">大阪在地小吃一次滿足</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=LaLaport%20Kadoma" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 商場美食街／餐廳區</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83%20LaLaport%20%E9%96%80%E7%9C%9F" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
                 <span class="meal-name">鶏三和 名古屋交趾雞親子丼</span>
                 <div class="meal-desc">滑嫩蛋汁與雞肉，適合幼兒</div>
+                <div class="meal-meta">📌 親子丼專賣</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B6%8F%E4%B8%89%E5%92%8C%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
@@ -433,7 +500,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             上午 Kids Plaza Osaka 放電 → 午後天滿／梅田或難波商圈輕鬆逛<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kids+Plaza+Osaka" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -442,23 +509,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">北極星蛋包飯</span>
+                <span class="meal-name">北極星 心齋橋本店（蛋包飯）</span>
                 <div class="meal-desc">大阪洋食代表，溫和不辣</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%A5%B5%E6%98%9F%20%E8%9B%8B%E5%8C%85%E9%A3%AF%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%A5%B5%E6%98%9F%20%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">餐廳式不辣拉麵（神座白菜湯頭／一風堂）</span>
-                <div class="meal-desc">具備兒童友善座位與溫和湯頭</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A9%E3%81%86%E3%81%A8%E3%82%93%E3%81%BC%E3%82%8A%E7%A5%9E%E5%BA%A7%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">どうとんぼり神座 道頓堀店</span>
+                <div class="meal-desc">白菜清甜湯頭，具備兒童友善座位</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A9%E3%81%86%E3%81%A8%E3%82%93%E3%81%BC%E3%82%8A%E7%A5%9E%E5%BA%A7%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">喫茶店厚蛋三明治／まい泉腰內豬排三明治</span>
-                <div class="meal-desc">方便小孩手持分食</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%81%84%E6%B3%89%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">とんかつ まい泉 阪神梅田本店</span>
+                <div class="meal-desc">腰內豬排三明治，方便小孩手持分食</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%81%84%E6%B3%89%20%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -466,23 +536,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-buffet">火鍋吃到飽 1/2</span>
-                <span class="meal-name">涮乃葉</span>
+                <span class="meal-name">しゃぶ葉 なんばパークス店</span>
                 <div class="meal-desc">肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">串カツだるま 達摩炸串</span>
+                <span class="meal-name">串かつだるま なんば本店</span>
                 <div class="meal-desc">大阪名物炸串</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B2%E3%82%AB%E3%83%84%E3%81%A0%E3%82%8B%E3%81%BE%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE%20%E3%81%AA%E3%82%93%E3%81%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">牛丼／親子丼（なか卯／吉野家寬敞座位）</span>
-                <div class="meal-desc">快速方便、小孩接受度高</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E5%8D%AF%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">なか卯 難波千日前店</span>
+                <div class="meal-desc">親子丼／烏龍麵，快速方便、小孩接受度高</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E5%8D%AF%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -500,7 +573,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             南海本線「難波 → 浜寺公園」（約 20 分）→ 交通遊園（免費入園、大型滑梯；備妥 ¥100 硬幣）<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hamadera+Park+Traffic+Amusement+Park" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -509,23 +582,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">堺市星鰻飯／自由軒咖哩</span>
-                <div class="meal-desc">堺市在地經典與大阪老字號咖哩</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A0%BA%20%E7%A9%B4%E5%AD%90%E4%B8%BC" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">自由軒 難波本店（名物咖哩）</span>
+                <div class="meal-desc">大阪老字號咖哩，亦可視路線改往堺市周邊</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%AA%E7%94%B1%E8%BB%92%20%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">壽司郎／大起水產 迴轉壽司</span>
+                <span class="meal-name">大起水産 回転寿司 堺店</span>
                 <div class="meal-desc">小朋友最愛玉子燒、稻荷壽司與烏龍麵</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E8%B5%B7%E6%B0%B4%E7%94%A3%20%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8%20%E5%A0%BA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E8%B5%B7%E6%B0%B4%E7%94%A3%20%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8%20%E5%A0%BA%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">餃子王將／大阪王將</span>
+                <span class="meal-name">大阪王将 堺東店</span>
                 <div class="meal-desc">煎餃、炒飯、天津飯</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E7%8E%8B%E5%B0%86%20%E5%A0%BA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E7%8E%8B%E5%B0%86%20%E5%A0%BA%E6%9D%B1%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -533,23 +609,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-buffet">燒肉吃到飽 1/2</span>
-                <span class="meal-name">國產牛 あぶりや</span>
+                <span class="meal-name">国産牛焼肉食べ放題 あぶりや なんば店</span>
                 <div class="meal-desc">桌邊點餐吃到飽，免自行取餐</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C%20%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C%20%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">551 蓬萊 餐廳部</span>
+                <span class="meal-name">551蓬莱 本店</span>
                 <div class="meal-desc">招牌肉包＋中華料理定食</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=551%E8%93%AC%E8%8E%B1%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">利久／青葉 烤牛舌定食</span>
+                <span class="meal-name">牛たん炭焼 利久 なんばCITY店</span>
                 <div class="meal-desc">炭烤牛舌配麥飯與牛尾湯</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC%20%E5%88%A9%E4%B9%85%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC%20%E5%88%A9%E4%B9%85%20%E3%81%AA%E3%82%93%E3%81%B0CITY%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -567,7 +646,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             Osaka Metro 御堂筋線 → 天王寺動物園 → 午後阿倍野 Harukas 近鐵百貨 8F 兒童層<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tennoji+Zoo" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -576,23 +655,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">天芝餐廳／新世界八重勝炸串</span>
-                <div class="meal-desc">動物園正門草坪餐廳或新世界名店</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A6%E3%82%93%E3%81%97%E3%81%B0%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">元祖串かつ だるま 通天閣店</span>
+                <div class="meal-desc">新世界代表炸串（或改選てんしば草坪周邊）</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%83%E7%A5%96%E4%B8%B2%E3%81%8B%E3%81%A4%20%E3%81%A0%E3%82%8B%E3%81%BE%20%E9%80%9A%E5%A4%A9%E9%96%A3%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">Grill Bon 炸牛排三明治／炸豬排飯</span>
-                <div class="meal-desc">經典大阪洋食與酥脆豬排</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B0%E3%83%AA%E3%83%AB%E6%A2%B5%20%E6%96%B0%E4%B8%96%E7%95%8C" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">グリル梵 新世界本店</span>
+                <div class="meal-desc">經典大阪洋食與炸牛排三明治</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B0%E3%83%AA%E3%83%AB%E6%A2%B5%20%E6%96%B0%E4%B8%96%E7%95%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">珉珉 元祖煎餃・日式中華定食</span>
+                <span class="meal-name">珉珉 天王寺店</span>
                 <div class="meal-desc">清爽煎餃配炒飯</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8F%89%E7%8F%89%20%E5%A4%A9%E7%8E%8B%E5%AF%BA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8F%89%E7%8F%89%20%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -600,23 +682,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-buffet">火鍋吃到飽 2/2</span>
-                <span class="meal-name">しゃぶ菜／溫野菜</span>
+                <span class="meal-name">しゃぶ菜 あべのキューズモール店</span>
                 <div class="meal-desc">日式涮涮鍋／壽喜燒吃到飽</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%8F%9C%20%E5%A4%A9%E7%8E%8B%E5%AF%BA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%8F%9C%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">道頓堀今井 烏龍麵</span>
-                <div class="meal-desc">清爽關西柴魚高湯，適合小孩</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%20%E4%BB%8A%E4%BA%95" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">道頓堀 今井 本店</span>
+                <div class="meal-desc">清爽關西柴魚高湯烏龍麵，適合小孩</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%20%E4%BB%8A%E4%BA%95%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">牛丼／迴轉壽司</span>
-                <div class="meal-desc">天王寺或難波周邊連鎖寬敞分店</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC%20%E5%A4%A9%E7%8E%8B%E5%AF%BA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">スシロー あべのルシアス店</span>
+                <div class="meal-desc">天王寺周邊連鎖寬敞分店</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC%20%E3%81%82%E3%81%B9%E3%81%AE%E3%83%AB%E3%82%B7%E3%82%A2%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -634,7 +719,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             阪神難波線直通特急 → 神戶港區麵包超人博物館＆Mosaic 摩天輪<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kobe+Anpanman+Children's+Museum" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -643,22 +728,25 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">神戶洋食 觀音屋</span>
+                <span class="meal-name">観音屋 元町本店</span>
                 <div class="meal-desc">起司蛋糕與洋食套餐</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A6%B3%E9%9F%B3%E5%B1%8B%20%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A6%B3%E9%9F%B3%E5%B1%8B%20%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">神戶老祥記 豚饅＋周邊輕食</span>
+                <span class="meal-name">老祥記（神戶豚饅）</span>
                 <div class="meal-desc">元祖小肉包，方便邊走邊吃</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%A5%A5%E8%A8%98%20%E7%A5%9E%E6%88%B8" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">umie 海景餐廳</span>
-                <div class="meal-desc">漢堡排／炸豬排／迴轉壽司</div>
+                <span class="meal-name">神戸ハーバーランド umie</span>
+                <div class="meal-desc">海景商場內漢堡排／炸豬排／迴轉壽司</div>
+                <div class="meal-meta">📌 商場綜合餐飲區</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%20umie" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
@@ -667,23 +755,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-buffet">燒肉吃到飽 2/2</span>
-                <span class="meal-name">燒肉王／One Karubi</span>
+                <span class="meal-name">ワンカルビ プレミアム なんば御堂筋</span>
                 <div class="meal-desc">桌邊平板點餐吃到飽</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%20%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">浪花餃子館／大阪當地特色家庭座位</span>
+                <span class="meal-name">浪花ひとくち餃子 チャオチャオ なんば店</span>
                 <div class="meal-desc">道頓堀／難波在地風味</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90%20%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90%20%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">親子丼／餐廳式兒童友善拉麵</span>
-                <div class="meal-desc">難波商圈舒適座位</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E9%A2%A8%E5%A0%82%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">一風堂 難波南店</span>
+                <div class="meal-desc">難波商圈舒適座位，可選溫和湯頭</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E9%A2%A8%E5%A0%82%20%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -701,7 +792,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             南海泉北線「泉ヶ丘站」＋南側 6 號月台南海路線巴士 → Harvest Hill（留意末班返程巴士）<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sakai+Green+Museum+Harvest+Hill" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -710,23 +801,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">Harvest Hill 園區窯烤披薩＆手工香腸餐</span>
-                <div class="meal-desc">農場現做窯烤餐點</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">堺・緑のミュージアム ハーベストの丘</span>
+                <div class="meal-desc">農場窯烤披薩＆手工香腸餐</div>
+                <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%20%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">園區咖啡廳咖哩飯／熱狗三明治輕食</span>
-                <div class="meal-desc">快速用餐方便繼續放電</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98%20%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">ハーベストの丘 農園カフェ</span>
+                <div class="meal-desc">咖哩飯／熱狗三明治輕食</div>
+                <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">泉ヶ丘站周邊連鎖定食／迴轉壽司</span>
+                <span class="meal-name">くら寿司 泉ヶ丘店</span>
                 <div class="meal-desc">返程車站周邊用餐</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%89%E3%83%B6%E4%B8%98%E9%A7%85%20%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E6%B3%89%E3%83%B6%E4%B8%98%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -734,23 +828,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">難波高島屋／心齋橋當地特色餐廳</span>
-                <div class="meal-desc">炸串／烏龍麵等在地名店</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E9%AB%98%E5%B3%B6%E5%B1%8B%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">なんばダイニングメゾン（高島屋 8-9F）</span>
+                <div class="meal-desc">炸串／烏龍麵等在地名店集合</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">利久烤牛舌／かつくら炸豬排</span>
-                <div class="meal-desc">高品質定食套餐</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">とんかつ かつくら なんばパークス店</span>
+                <div class="meal-desc">高品質炸豬排定食套餐</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">壽司郎／藏壽司 迴轉壽司</span>
+                <span class="meal-name">スシロー 難波店</span>
                 <div class="meal-desc">平價親子首選</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E9%9B%A3%E6%B3%A2" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -768,7 +865,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             09:30 前逛黑門市場 → 10:30 退房 → 11:30 搭南海電鐵特急 Rapi:t 前往關西機場 → 14:00 起飛<br>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kuromon+Market+Osaka" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -777,22 +874,25 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">黑門三平 海鮮丼・厚蛋玉子燒</span>
-                <div class="meal-desc">黑門市場必吃海鮮與甜玉子燒</div>
+                <span class="meal-name">黒門三平</span>
+                <div class="meal-desc">黑門市場必吃海鮮丼與甜玉子燒</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">丸善 和牛串＆現切草莓大福</span>
-                <div class="meal-desc">現場現煎和牛與冬季草莓</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E5%96%84%E9%A3%9F%E8%82%89%E5%BA%97%20%E9%BB%92%E9%96%80" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">丸善食肉店 黒門市場店</span>
+                <div class="meal-desc">現場現煎和牛串與冬季草莓</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E5%96%84%E9%A3%9F%E8%82%89%E5%BA%97%20%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">飯店周邊喫茶店三明治／飯糰</span>
-                <div class="meal-desc">輕鬆坐著享用早餐</div>
+                <span class="meal-name">Caption by Hyatt Namba Osaka</span>
+                <div class="meal-desc">飯店周邊輕鬆坐著享用早餐</div>
+                <div class="meal-meta">📌 住宿飯店位置</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Caption%20by%20Hyatt%20Namba%20Osaka" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
@@ -801,23 +901,26 @@
             
               <div class="meal-card">
                 <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">關西機場大阪名物餐廳（551 肉包／烏龍麵）</span>
-                <div class="meal-desc">登機前最後回味大阪</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20551%E8%93%AC%E8%8E%B1" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">551蓬莱 関西国際空港店</span>
+                <div class="meal-desc">登機前最後回味大阪肉包</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=551%E8%93%AC%E8%8E%B1%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">炸豬排定食／牛丼</span>
-                <div class="meal-desc">機場美食街快速上菜</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">関西国際空港 レストラン街</span>
+                <div class="meal-desc">炸豬排定食／牛丼快速上菜</div>
+                <div class="meal-meta">📌 機場餐飲區</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
               <div class="meal-card">
                 <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">迴轉壽司／不辣豚骨拉麵</span>
-                <div class="meal-desc">滿足全家口味</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+                <span class="meal-name">ぼてぢゅう 関西国際空港店</span>
+                <div class="meal-desc">機場用餐選擇（點餐前確認分食）</div>
+                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BC%E3%81%A6%E3%81%A2%E3%82%85%E3%81%86%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             
           
@@ -895,167 +998,167 @@
 
 <script>
   const daysData = [
-    {
-      day: "Day 1", date: "12/25 (五)", title: "抵達日本 → Costco 門真倉庫店",
-      sub: "KIX 抵達 → 飯店入住 → Costco＆LaLaport 門真",
-      route: "KIX 關西機場 → 南海難波站寄放/入住 → 前往 Costco 門真倉庫店＆LaLaport 門真採買",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Costco+Kadoma+Warehouse",
-      meals: [
-        {
-          slot: "🍽️ 晚餐選項（3 選 1）",
-          items: [
-            { tag: "首推指定", cls: "tag-star", name: "Costco 門真倉庫店 Sushi Value 壽司＆熟食吧", desc: "新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗", q: "Costco Kadoma Warehouse" },
-            { tag: "當地特色", cls: "tag-local", name: "LaLaport 門真 大阪名物炸串・章魚燒", desc: "大阪在地小吃一次滿足", q: "LaLaport Kadoma" },
-            { tag: "多元親子", cls: "tag-family", name: "鶏三和 名古屋交趾雞親子丼", desc: "滑嫩蛋汁與雞肉，適合幼兒", q: "鶏三和 ららぽーと門真" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 2", date: "12/26 (六)", title: "上午 Kids Plaza Osaka",
-      sub: "室內放電 → 午後天滿／梅田或難波商圈",
-      route: "上午 Kids Plaza Osaka 放電 → 午後天滿／梅田或難波商圈輕鬆逛",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Kids+Plaza+Osaka",
-      meals: [
-        {
-          slot: "☀️ 午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "北極星蛋包飯", desc: "大阪洋食代表，溫和不辣", q: "北極星 蛋包飯 大阪" },
-            { tag: "多元親子", cls: "tag-family", name: "餐廳式不辣拉麵（神座白菜湯頭／一風堂）", desc: "具備兒童友善座位與溫和湯頭", q: "どうとんぼり神座 大阪" },
-            { tag: "多元親子", cls: "tag-family", name: "喫茶店厚蛋三明治／まい泉腰內豬排三明治", desc: "方便小孩手持分食", q: "まい泉 大阪" }
-          ]
-        },
-        {
-          slot: "🌙 晚餐選項（3 選 1）",
-          items: [
-            { tag: "火鍋吃到飽 1/2", cls: "tag-buffet", name: "涮乃葉", desc: "肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子", q: "しゃぶ葉 難波" },
-            { tag: "當地特色", cls: "tag-local", name: "串カツだるま 達摩炸串", desc: "大阪名物炸串", q: "串カツだるま 難波" },
-            { tag: "多元親子", cls: "tag-family", name: "牛丼／親子丼（なか卯／吉野家寬敞座位）", desc: "快速方便、小孩接受度高", q: "なか卯 難波" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 3", date: "12/27 (日)", title: "上午 浜寺公園交通遊園",
-      sub: "雙人高卡車、電池車、D51 蒸汽火車頭",
-      route: "南海本線「難波 → 浜寺公園」（約 20 分）→ 交通遊園（免費入園、大型滑梯；備妥 ¥100 硬幣）",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Hamadera+Park+Traffic+Amusement+Park",
-      meals: [
-        {
-          slot: "☀️ 午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "堺市星鰻飯／自由軒咖哩", desc: "堺市在地經典與大阪老字號咖哩", q: "堺 穴子丼" },
-            { tag: "多元親子", cls: "tag-family", name: "壽司郎／大起水產 迴轉壽司", desc: "小朋友最愛玉子燒、稻荷壽司與烏龍麵", q: "大起水産 回転寿司 堺" },
-            { tag: "多元親子", cls: "tag-family", name: "餃子王將／大阪王將", desc: "煎餃、炒飯、天津飯", q: "大阪王将 堺" }
-          ]
-        },
-        {
-          slot: "🌙 晚餐選項（3 選 1）",
-          items: [
-            { tag: "燒肉吃到飽 1/2", cls: "tag-buffet", name: "國產牛 あぶりや", desc: "桌邊點餐吃到飽，免自行取餐", q: "国産牛焼肉食べ放題 あぶりや 難波" },
-            { tag: "當地特色", cls: "tag-local", name: "551 蓬萊 餐廳部", desc: "招牌肉包＋中華料理定食", q: "551蓬莱 本店" },
-            { tag: "多元親子", cls: "tag-family", name: "利久／青葉 烤牛舌定食", desc: "炭烤牛舌配麥飯與牛尾湯", q: "牛たん炭焼 利久 難波" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 4", date: "12/28 (一)", title: "上午 天王寺動物園",
-      sub: "3歲＆5歲免費 → 午後阿倍野 Harukas 8F",
-      route: "Osaka Metro 御堂筋線 → 天王寺動物園 → 午後阿倍野 Harukas 近鐵百貨 8F 兒童層",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Tennoji+Zoo",
-      meals: [
-        {
-          slot: "☀️ 午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "天芝餐廳／新世界八重勝炸串", desc: "動物園正門草坪餐廳或新世界名店", q: "てんしば レストラン" },
-            { tag: "多元親子", cls: "tag-family", name: "Grill Bon 炸牛排三明治／炸豬排飯", desc: "經典大阪洋食與酥脆豬排", q: "グリル梵 新世界" },
-            { tag: "多元親子", cls: "tag-family", name: "珉珉 元祖煎餃・日式中華定食", desc: "清爽煎餃配炒飯", q: "珉珉 天王寺" }
-          ]
-        },
-        {
-          slot: "🌙 晚餐選項（3 選 1）",
-          items: [
-            { tag: "火鍋吃到飽 2/2", cls: "tag-buffet", name: "しゃぶ菜／溫野菜", desc: "日式涮涮鍋／壽喜燒吃到飽", q: "しゃぶ菜 天王寺" },
-            { tag: "當地特色", cls: "tag-local", name: "道頓堀今井 烏龍麵", desc: "清爽關西柴魚高湯，適合小孩", q: "道頓堀 今井" },
-            { tag: "多元親子", cls: "tag-family", name: "牛丼／迴轉壽司", desc: "天王寺或難波周邊連鎖寬敞分店", q: "スシロー 天王寺" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 5", date: "12/29 (二)", title: "上午 神戶麵包超人博物館",
-      sub: "2F 互動區（禁推車）＆ 1F 購物街、Mosaic",
-      route: "阪神難波線直通特急 → 神戶港區麵包超人博物館＆Mosaic 摩天輪",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Kobe+Anpanman+Children's+Museum",
-      meals: [
-        {
-          slot: "☀️ 午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "神戶洋食 觀音屋", desc: "起司蛋糕與洋食套餐", q: "観音屋 ハーバーランド" },
-            { tag: "多元親子", cls: "tag-family", name: "神戶老祥記 豚饅＋周邊輕食", desc: "元祖小肉包，方便邊走邊吃", q: "老祥記 神戸" },
-            { tag: "多元親子", cls: "tag-family", name: "umie 海景餐廳", desc: "漢堡排／炸豬排／迴轉壽司", q: "神戸ハーバーランド umie" }
-          ]
-        },
-        {
-          slot: "🌙 晚餐選項（3 選 1）",
-          items: [
-            { tag: "燒肉吃到飽 2/2", cls: "tag-buffet", name: "燒肉王／One Karubi", desc: "桌邊平板點餐吃到飽", q: "ワンカルビ 難波" },
-            { tag: "當地特色", cls: "tag-local", name: "浪花餃子館／大阪當地特色家庭座位", desc: "道頓堀／難波在地風味", q: "浪花ひとくち餃子 チャオチャオ" },
-            { tag: "多元親子", cls: "tag-family", name: "親子丼／餐廳式兒童友善拉麵", desc: "難波商圈舒適座位", q: "一風堂 難波" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 6", date: "12/30 (三)", title: "上午 Harvest Hill（含森林家族公園）",
-      sub: "綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉",
-      route: "南海泉北線「泉ヶ丘站」＋南側 6 號月台南海路線巴士 → Harvest Hill（留意末班返程巴士）",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakai+Green+Museum+Harvest+Hill",
-      meals: [
-        {
-          slot: "☀️ 午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "Harvest Hill 園區窯烤披薩＆手工香腸餐", desc: "農場現做窯烤餐點", q: "ハーベストの丘 レストラン" },
-            { tag: "多元親子", cls: "tag-family", name: "園區咖啡廳咖哩飯／熱狗三明治輕食", desc: "快速用餐方便繼續放電", q: "ハーベストの丘 カフェ" },
-            { tag: "多元親子", cls: "tag-family", name: "泉ヶ丘站周邊連鎖定食／迴轉壽司", desc: "返程車站周邊用餐", q: "泉ヶ丘駅 回転寿司" }
-          ]
-        },
-        {
-          slot: "🌙 晚餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "難波高島屋／心齋橋當地特色餐廳", desc: "炸串／烏龍麵等在地名店", q: "大阪高島屋 レストラン" },
-            { tag: "多元親子", cls: "tag-family", name: "利久烤牛舌／かつくら炸豬排", desc: "高品質定食套餐", q: "かつくら 難波" },
-            { tag: "多元親子", cls: "tag-family", name: "壽司郎／藏壽司 迴轉壽司", desc: "平價親子首選", q: "くら寿司 難波" }
-          ]
-        }
-      ]
-    },
-    {
-      day: "Day 7", date: "12/31 (四)", title: "上午 黑門市場早餐 → 返台",
-      sub: "09:30 黑門市場 → 10:30 退房 → 11:30 Rapi:t",
-      route: "09:30 前逛黑門市場 → 10:30 退房 → 11:30 搭南海電鐵特急 Rapi:t 前往關西機場 → 14:00 起飛",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka",
-      meals: [
-        {
-          slot: "🌅 早餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "黑門三平 海鮮丼・厚蛋玉子燒", desc: "黑門市場必吃海鮮與甜玉子燒", q: "黒門三平" },
-            { tag: "當地特色", cls: "tag-local", name: "丸善 和牛串＆現切草莓大福", desc: "現場現煎和牛與冬季草莓", q: "丸善食肉店 黒門" },
-            { tag: "多元親子", cls: "tag-family", name: "飯店周邊喫茶店三明治／飯糰", desc: "輕鬆坐著享用早餐", q: "Caption by Hyatt Namba Osaka" }
-          ]
-        },
-        {
-          slot: "✈️ 機場午餐選項（3 選 1）",
-          items: [
-            { tag: "當地特色", cls: "tag-local", name: "關西機場大阪名物餐廳（551 肉包／烏龍麵）", desc: "登機前最後回味大阪", q: "関西国際空港 551蓬莱" },
-            { tag: "多元親子", cls: "tag-family", name: "炸豬排定食／牛丼", desc: "機場美食街快速上菜", q: "関西国際空港 レストラン" },
-            { tag: "多元親子", cls: "tag-family", name: "迴轉壽司／不辣豚骨拉麵", desc: "滿足全家口味", q: "関西国際空港 ラーメン" }
-          ]
-        }
-      ]
-    }
-  ];
+  {
+    day: "Day 1", date: "12/25 (五)", title: "抵達日本 → Costco 門真倉庫店",
+    sub: "KIX 抵達 → 飯店入住 → Costco＆LaLaport 門真",
+    route: "KIX 關西機場 → 南海難波站寄放/入住 → 前往 Costco 門真倉庫店＆LaLaport 門真採買",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Costco+Kadoma+Warehouse",
+    meals: [
+      {
+        slot: "🍽️ 晚餐選項（3 選 1）",
+        items: [
+          { tag: "首推指定", cls: "tag-star", name: "Costco 門真倉庫店 Sushi Value 壽司＆熟食吧", desc: "新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗", q: "Costco 門真倉庫店", ratingNote: "賣場內熟食區（依倉庫評價參考）" },
+          { tag: "當地特色", cls: "tag-local", name: "LaLaport 門真 大阪名物炸串・章魚燒", desc: "大阪在地小吃一次滿足", q: "三井購物中心 LaLaport 門真", ratingNote: "商場美食街／餐廳區" },
+          { tag: "多元親子", cls: "tag-family", name: "鶏三和 名古屋交趾雞親子丼", desc: "滑嫩蛋汁與雞肉，適合幼兒", q: "鶏三和 ららぽーと門真", ratingNote: "親子丼專賣" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 2", date: "12/26 (六)", title: "上午 Kids Plaza Osaka",
+    sub: "室內放電 → 午後天滿／梅田或難波商圈",
+    route: "上午 Kids Plaza Osaka 放電 → 午後天滿／梅田或難波商圈輕鬆逛",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kids+Plaza+Osaka",
+    meals: [
+      {
+        slot: "☀️ 午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "北極星 心齋橋本店（蛋包飯）", desc: "大阪洋食代表，溫和不辣", q: "北極星 心齋橋本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "どうとんぼり神座 道頓堀店", desc: "白菜清甜湯頭，具備兒童友善座位", q: "どうとんぼり神座 道頓堀店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "とんかつ まい泉 阪神梅田本店", desc: "腰內豬排三明治，方便小孩手持分食", q: "まい泉 阪神梅田本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      },
+      {
+        slot: "🌙 晚餐選項（3 選 1）",
+        items: [
+          { tag: "火鍋吃到飽 1/2", cls: "tag-buffet", name: "しゃぶ葉 なんばパークス店", desc: "肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子", q: "しゃぶ葉 なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "當地特色", cls: "tag-local", name: "串かつだるま なんば本店", desc: "大阪名物炸串", q: "串かつだるま なんば本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "なか卯 難波千日前店", desc: "親子丼／烏龍麵，快速方便、小孩接受度高", q: "なか卯 難波千日前店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 3", date: "12/27 (日)", title: "上午 浜寺公園交通遊園",
+    sub: "雙人高卡車、電池車、D51 蒸汽火車頭",
+    route: "南海本線「難波 → 浜寺公園」（約 20 分）→ 交通遊園（免費入園、大型滑梯；備妥 ¥100 硬幣）",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Hamadera+Park+Traffic+Amusement+Park",
+    meals: [
+      {
+        slot: "☀️ 午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "自由軒 難波本店（名物咖哩）", desc: "大阪老字號咖哩，亦可視路線改往堺市周邊", q: "自由軒 難波本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "大起水産 回転寿司 堺店", desc: "小朋友最愛玉子燒、稻荷壽司與烏龍麵", q: "大起水産 回転寿司 堺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "大阪王将 堺東店", desc: "煎餃、炒飯、天津飯", q: "大阪王将 堺東店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      },
+      {
+        slot: "🌙 晚餐選項（3 選 1）",
+        items: [
+          { tag: "燒肉吃到飽 1/2", cls: "tag-buffet", name: "国産牛焼肉食べ放題 あぶりや なんば店", desc: "桌邊點餐吃到飽，免自行取餐", q: "国産牛焼肉食べ放題 あぶりや なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "當地特色", cls: "tag-local", name: "551蓬莱 本店", desc: "招牌肉包＋中華料理定食", q: "551蓬莱 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "牛たん炭焼 利久 なんばCITY店", desc: "炭烤牛舌配麥飯與牛尾湯", q: "牛たん炭焼 利久 なんばCITY店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 4", date: "12/28 (一)", title: "上午 天王寺動物園",
+    sub: "3歲＆5歲免費 → 午後阿倍野 Harukas 8F",
+    route: "Osaka Metro 御堂筋線 → 天王寺動物園 → 午後阿倍野 Harukas 近鐵百貨 8F 兒童層",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tennoji+Zoo",
+    meals: [
+      {
+        slot: "☀️ 午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "元祖串かつ だるま 通天閣店", desc: "新世界代表炸串（或改選てんしば草坪周邊）", q: "元祖串かつ だるま 通天閣店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "グリル梵 新世界本店", desc: "經典大阪洋食與炸牛排三明治", q: "グリル梵 新世界本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "珉珉 天王寺店", desc: "清爽煎餃配炒飯", q: "珉珉 天王寺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      },
+      {
+        slot: "🌙 晚餐選項（3 選 1）",
+        items: [
+          { tag: "火鍋吃到飽 2/2", cls: "tag-buffet", name: "しゃぶ菜 あべのキューズモール店", desc: "日式涮涮鍋／壽喜燒吃到飽", q: "しゃぶ菜 あべのキューズモール店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "當地特色", cls: "tag-local", name: "道頓堀 今井 本店", desc: "清爽關西柴魚高湯烏龍麵，適合小孩", q: "道頓堀 今井 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "スシロー あべのルシアス店", desc: "天王寺周邊連鎖寬敞分店", q: "スシロー あべのルシアス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 5", date: "12/29 (二)", title: "上午 神戶麵包超人博物館",
+    sub: "2F 互動區（禁推車）＆ 1F 購物街、Mosaic",
+    route: "阪神難波線直通特急 → 神戶港區麵包超人博物館＆Mosaic 摩天輪",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kobe+Anpanman+Children's+Museum",
+    meals: [
+      {
+        slot: "☀️ 午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "観音屋 元町本店", desc: "起司蛋糕與洋食套餐", q: "観音屋 元町本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "老祥記（神戶豚饅）", desc: "元祖小肉包，方便邊走邊吃", q: "老祥記 神戸", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "神戸ハーバーランド umie", desc: "海景商場內漢堡排／炸豬排／迴轉壽司", q: "神戸ハーバーランド umie", ratingNote: "商場綜合餐飲區" }
+        ]
+      },
+      {
+        slot: "🌙 晚餐選項（3 選 1）",
+        items: [
+          { tag: "燒肉吃到飽 2/2", cls: "tag-buffet", name: "ワンカルビ プレミアム なんば御堂筋", desc: "桌邊平板點餐吃到飽", q: "ワンカルビ プレミアム なんば御堂筋", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "當地特色", cls: "tag-local", name: "浪花ひとくち餃子 チャオチャオ なんば店", desc: "道頓堀／難波在地風味", q: "浪花ひとくち餃子 チャオチャオ なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "一風堂 難波南店", desc: "難波商圈舒適座位，可選溫和湯頭", q: "一風堂 難波南店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 6", date: "12/30 (三)", title: "上午 Harvest Hill（含森林家族公園）",
+    sub: "綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉",
+    route: "南海泉北線「泉ヶ丘站」＋南側 6 號月台南海路線巴士 → Harvest Hill（留意末班返程巴士）",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakai+Green+Museum+Harvest+Hill",
+    meals: [
+      {
+        slot: "☀️ 午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "堺・緑のミュージアム ハーベストの丘", desc: "農場窯烤披薩＆手工香腸餐", q: "堺・緑のミュージアム ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
+          { tag: "多元親子", cls: "tag-family", name: "ハーベストの丘 農園カフェ", desc: "咖哩飯／熱狗三明治輕食", q: "ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
+          { tag: "多元親子", cls: "tag-family", name: "くら寿司 泉ヶ丘店", desc: "返程車站周邊用餐", q: "くら寿司 泉ヶ丘店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      },
+      {
+        slot: "🌙 晚餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "なんばダイニングメゾン（高島屋 8-9F）", desc: "炸串／烏龍麵等在地名店集合", q: "なんばダイニングメゾン", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "とんかつ かつくら なんばパークス店", desc: "高品質炸豬排定食套餐", q: "かつくら なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "スシロー 難波店", desc: "平價親子首選", q: "スシロー 難波店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  },
+  {
+    day: "Day 7", date: "12/31 (四)", title: "上午 黑門市場早餐 → 返台",
+    sub: "09:30 黑門市場 → 10:30 退房 → 11:30 Rapi:t",
+    route: "09:30 前逛黑門市場 → 10:30 退房 → 11:30 搭南海電鐵特急 Rapi:t 前往關西機場 → 14:00 起飛",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka",
+    meals: [
+      {
+        slot: "🌅 早餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "黒門三平", desc: "黑門市場必吃海鮮丼與甜玉子燒", q: "黒門三平", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "當地特色", cls: "tag-local", name: "丸善食肉店 黒門市場店", desc: "現場現煎和牛串與冬季草莓", q: "丸善食肉店 黒門市場店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "Caption by Hyatt Namba Osaka", desc: "飯店周邊輕鬆坐著享用早餐", q: "Caption by Hyatt Namba Osaka", ratingNote: "住宿飯店位置" }
+        ]
+      },
+      {
+        slot: "✈️ 機場午餐選項（3 選 1）",
+        items: [
+          { tag: "當地特色", cls: "tag-local", name: "551蓬莱 関西国際空港店", desc: "登機前最後回味大阪肉包", q: "551蓬莱 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+          { tag: "多元親子", cls: "tag-family", name: "関西国際空港 レストラン街", desc: "炸豬排定食／牛丼快速上菜", q: "関西国際空港", ratingNote: "機場餐飲區" },
+          { tag: "多元親子", cls: "tag-family", name: "ぼてぢゅう 関西国際空港店", desc: "機場用餐選擇（點餐前確認分食）", q: "ぼてぢゅう 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+        ]
+      }
+    ]
+  }
+];
 
   const checklistData = [
     { id: "c1", title: "神戶麵包超人博物館預約購票", desc: "確認預約 12/29 (週二) 門票" },
@@ -1080,7 +1183,7 @@
         </button>
         <div class="day-body">
           <div class="route-box">
-            <strong>🚆 動線與交通</strong>
+            <strong>🚃 動線與交通</strong>
             ${d.route}<br/>
             <a class="map-btn" href="${d.mapUrl}" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
           </div>
@@ -1091,6 +1194,7 @@
                 <span class="tag ${item.cls}">${item.tag}</span>
                 <span class="meal-name">${item.name}</span>
                 <div class="meal-desc">${item.desc}</div>
+                <div class="meal-meta">📌 ${item.ratingNote}</div>
                 <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.q)}" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
               </div>
             `).join("")}
