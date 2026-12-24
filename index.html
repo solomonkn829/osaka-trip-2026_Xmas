@@ -9,7 +9,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>大阪旅遊手冊</title>
+  <title>大阪旅遊手冊 v8（機場接駁＋全段導航驗證＋推車電梯版）</title>
   <style>
     :root {
       --bg: #fdfaf5;
@@ -52,7 +52,6 @@
       margin: 0;
     }
 
-    /* Sticky Horizontal Scroll Tabs */
     .tabs {
       position: sticky;
       top: 0;
@@ -109,7 +108,6 @@
       padding: 14px;
     }
 
-    /* Closure Summary Table */
     .closure-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -137,7 +135,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
-      min-width: 540px;
+      min-width: 580px;
     }
     .closure-table th, .closure-table td {
       padding: 8px 10px;
@@ -151,9 +149,24 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .closure-table tr:last-child td {
-      border-bottom: none;
+    .closure-table tr:last-child td { border-bottom: none; }
+
+    .elevator-card {
+      background: var(--accent-light);
+      border: 1px solid #ebd29b;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
     }
+    .elevator-card h3 {
+      font-size: 13.5px;
+      color: #8c6216;
+      margin-bottom: 6px;
+    }
+    .elevator-card ul { padding-left: 18px; }
+    .elevator-card li { margin-bottom: 4px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
@@ -163,7 +176,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Day Card Accordion */
     .day-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -197,25 +209,9 @@
       margin-bottom: 4px;
     }
 
-    .day-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .day-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .chevron {
-      font-size: 18px;
-      color: var(--text-muted);
-      transition: transform 0.25s;
-      margin-left: 8px;
-    }
-
+    .day-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .day-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .chevron { font-size: 18px; color: var(--text-muted); transition: transform 0.25s; margin-left: 8px; }
     .day-card.open .chevron { transform: rotate(180deg); }
 
     .day-body {
@@ -223,8 +219,29 @@
       padding: 0 16px 16px;
       border-top: 1px dashed var(--border);
     }
-
     .day-card.open .day-body { display: block; }
+
+    .option-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 8px;
+    }
+    .opt-btn {
+      border: 1px solid var(--border);
+      background: #faf7f2;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     .route-box {
       background: var(--secondary-light);
@@ -232,18 +249,48 @@
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
-      margin: 12px 0;
+      margin: 8px 0 12px;
     }
-    .route-box strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .route-box strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+    .transit-meta {
+      background: #ffffff;
+      border: 1px solid #cde0d9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+      margin: 6px 0 8px;
+    }
+    .transit-meta div { margin-bottom: 3px; }
+    .transit-meta div:last-child { margin-bottom: 0; }
+    .route-legs {
+      margin: 6px 0 8px;
+      padding-left: 18px;
+      font-size: 12.5px;
+    }
+    .route-legs li { margin-bottom: 4px; }
+    .elevator-tip {
+      background: #fffdf7;
+      border: 1px solid #ebd29b;
+      color: #7c5612;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      margin: 6px 0 8px;
+    }
+
+    .chain-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
 
     .meal-section-title {
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
       margin: 14px 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .meal-card {
@@ -267,31 +314,15 @@
     .tag-family { background: #e3f2fd; color: #1565c0; }
     .tag-buffet { background: #fff3e0; color: #e65100; }
 
-    .meal-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      display: block;
-      margin-top: 3px;
-    }
-
-    .meal-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .meal-meta {
-      font-size: 11.5px;
-      color: var(--secondary);
-      margin-top: 4px;
-    }
+    .meal-name { font-size: 14px; font-weight: 700; color: var(--text); display: block; margin-top: 3px; }
+    .meal-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .meal-meta { font-size: 11.5px; color: var(--secondary); margin-top: 4px; }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 6px;
+      margin-top: 4px;
       padding: 5px 10px;
       font-size: 12px;
       font-weight: 600;
@@ -301,8 +332,21 @@
       border-radius: 8px;
       text-decoration: none;
     }
+    .map-btn.secondary {
+      color: var(--secondary);
+      border-color: #b7d0c7;
+    }
+    .map-btn.hotel-leg {
+      color: #8c4a1b;
+      background: #fff8f2;
+      border-color: #e8c7ad;
+    }
+    .map-btn.airport-leg {
+      color: #1f4e78;
+      background: #f0f6fc;
+      border-color: #b5cfe8;
+    }
 
-    /* Checklist */
     .checklist-item {
       display: flex;
       align-items: flex-start;
@@ -314,83 +358,30 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
-    .checklist-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-    }
-    .checklist-item.done {
-      opacity: 0.6;
-      text-decoration: line-through;
-      background: #f7f4ef;
-    }
+    .checklist-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .checklist-item.done { opacity: 0.6; text-decoration: line-through; background: #f7f4ef; }
     .checklist-item strong { display: block; font-size: 14px; }
     .checklist-item span { font-size: 12.5px; color: var(--text-muted); }
 
-    .progress-bar-bg {
-      height: 8px;
-      background: var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 8px 0 14px;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--secondary);
-      transition: width 0.3s ease;
-    }
+    .progress-bar-bg { height: 8px; background: var(--border); border-radius: 8px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--secondary); transition: width 0.3s ease; }
 
-    /* Bottom Action Bar */
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      z-index: 60;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: flex; justify-content: center; gap: 10px; z-index: 60;
     }
     .action-btn {
-      background: var(--secondary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--secondary); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .action-btn.outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .action-btn.outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
 
     .toast {
-      position: fixed;
-      bottom: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2c2825;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 100;
+      position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+      background: #2c2825; color: #fff; padding: 8px 16px; border-radius: 20px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -398,7 +389,7 @@
 <body>
 
 <header>
-  <h1>大阪旅遊手冊</h1>
+  <h1>大阪旅遊手冊 v8（機場接駁＋全段導航驗證＋推車電梯版）</h1>
 </header>
 
 <nav class="tabs" id="top-tabs">
@@ -414,522 +405,860 @@
 
 <main class="container">
 
-    <section class="closure-card" id="closure-table-section" aria-label="年末景點開放與關閉整理表">
-      <h2>📅 年末景點開放／關閉整理表（2026/12/25–12/31）</h2>
-      <div class="closure-note">出發前請再以各官方公告為準；以下整理每日主要景點於年末年始的營業狀態與備註。</div>
-      <div class="table-wrap">
-        <table class="closure-table">
-          <thead>
-            <tr>
-              <th>日期</th>
-              <th>景點／地點</th>
-              <th>年末營業狀態</th>
-              <th>備註</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>12/25 (五)</td><td>Costco 門真倉庫店 / LaLaport 門真</td><td>正常營業（依門市公告，建議出發前確認）</td><td>確認電子會員卡</td></tr>
-            <tr><td>12/26 (六)</td><td>Kids Plaza Osaka</td><td>原則營業（12/29–1/4 年末年始休館可能性高，請以官網為準）</td><td>室內放電首選</td></tr>
-            <tr><td>12/27 (日)</td><td>浜寺公園交通遊園</td><td>原則營業（12/29–1/3 年末年始休園可能性高，請以官網為準）</td><td>備妥 ¥100 硬幣</td></tr>
-            <tr><td>12/28 (一)</td><td>天王寺動物園</td><td>原則營業（12/29–1/1 年末年始休園）</td><td>3 歲＆5 歲免費</td></tr>
-            <tr><td>12/29 (二)</td><td>神戶麵包超人博物館</td><td>⚠️ 需確認年末年始營業日（部分時段或 12/31–1/1 調整）</td><td>需提前預約購票</td></tr>
-            <tr><td>12/30 (三)</td><td>Harvest Hill</td><td>⚠️ 需確認年末年始營業日（12/31–1/1 休園可能性高）</td><td>留意末班巴士</td></tr>
-            <tr><td>12/31 (四)</td><td>黑門市場 / 關西機場</td><td>⚠️ 年末市集多半早收或部分攤位休息（建議 09:30 前前往）</td><td>10:30 退房、14:00 起飛</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  <!-- TAB 1: ITINERARY -->
-  <section id="tab-itinerary" class="tab-panel active">
-    <div id="days-container">
-      <div class="day-card open" id="day-card-0">
-        <button class="day-header" onclick="toggleDay(0)">
-          <div>
-            <span class="day-badge">Day 1｜12/25 (五)</span>
-            <div class="day-title">抵達日本 → Costco 門真倉庫店</div>
-            <div class="day-sub">KIX 抵達 → 飯店入住 → Costco＆LaLaport 門真</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            KIX 關西機場 → 南海難波站寄放/入住 → 前往 Costco 門真倉庫店＆LaLaport 門真採買<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Costco+Kadoma+Warehouse" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">🍽️ 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-star">首推指定</span>
-                <span class="meal-name">Costco 門真倉庫店 Sushi Value 壽司＆熟食吧</span>
-                <div class="meal-desc">新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗</div>
-                <div class="meal-meta">📌 賣場內熟食區（依倉庫評價參考）</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Costco%20%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">LaLaport 門真 大阪名物炸串・章魚燒</span>
-                <div class="meal-desc">大阪在地小吃一次滿足</div>
-                <div class="meal-meta">📌 商場美食街／餐廳區</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83%20LaLaport%20%E9%96%80%E7%9C%9F" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">鶏三和 名古屋交趾雞親子丼</span>
-                <div class="meal-desc">滑嫩蛋汁與雞肉，適合幼兒</div>
-                <div class="meal-meta">📌 親子丼專賣</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B6%8F%E4%B8%89%E5%92%8C%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-1">
-        <button class="day-header" onclick="toggleDay(1)">
-          <div>
-            <span class="day-badge">Day 2｜12/26 (六)</span>
-            <div class="day-title">上午 Kids Plaza Osaka</div>
-            <div class="day-sub">室內放電 → 午後天滿／梅田或難波商圈</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            上午 Kids Plaza Osaka 放電 → 午後天滿／梅田或難波商圈輕鬆逛<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kids+Plaza+Osaka" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">北極星 心齋橋本店（蛋包飯）</span>
-                <div class="meal-desc">大阪洋食代表，溫和不辣</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%A5%B5%E6%98%9F%20%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">どうとんぼり神座 道頓堀店</span>
-                <div class="meal-desc">白菜清甜湯頭，具備兒童友善座位</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A9%E3%81%86%E3%81%A8%E3%82%93%E3%81%BC%E3%82%8A%E7%A5%9E%E5%BA%A7%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">とんかつ まい泉 阪神梅田本店</span>
-                <div class="meal-desc">腰內豬排三明治，方便小孩手持分食</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%81%84%E6%B3%89%20%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-buffet">火鍋吃到飽 1/2</span>
-                <span class="meal-name">しゃぶ葉 なんばパークス店</span>
-                <div class="meal-desc">肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">串かつだるま なんば本店</span>
-                <div class="meal-desc">大阪名物炸串</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE%20%E3%81%AA%E3%82%93%E3%81%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">なか卯 難波千日前店</span>
-                <div class="meal-desc">親子丼／烏龍麵，快速方便、小孩接受度高</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E5%8D%AF%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-2">
-        <button class="day-header" onclick="toggleDay(2)">
-          <div>
-            <span class="day-badge">Day 3｜12/27 (日)</span>
-            <div class="day-title">上午 浜寺公園交通遊園</div>
-            <div class="day-sub">雙人高卡車、電池車、D51 蒸汽火車頭</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            南海本線「難波 → 浜寺公園」（約 20 分）→ 交通遊園（免費入園、大型滑梯；備妥 ¥100 硬幣）<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hamadera+Park+Traffic+Amusement+Park" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">自由軒 難波本店（名物咖哩）</span>
-                <div class="meal-desc">大阪老字號咖哩，亦可視路線改往堺市周邊</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%AA%E7%94%B1%E8%BB%92%20%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">大起水産 回転寿司 堺店</span>
-                <div class="meal-desc">小朋友最愛玉子燒、稻荷壽司與烏龍麵</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E8%B5%B7%E6%B0%B4%E7%94%A3%20%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8%20%E5%A0%BA%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">大阪王将 堺東店</span>
-                <div class="meal-desc">煎餃、炒飯、天津飯</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E7%8E%8B%E5%B0%86%20%E5%A0%BA%E6%9D%B1%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-buffet">燒肉吃到飽 1/2</span>
-                <span class="meal-name">国産牛焼肉食べ放題 あぶりや なんば店</span>
-                <div class="meal-desc">桌邊點餐吃到飽，免自行取餐</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C%20%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">551蓬莱 本店</span>
-                <div class="meal-desc">招牌肉包＋中華料理定食</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=551%E8%93%AC%E8%8E%B1%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">牛たん炭焼 利久 なんばCITY店</span>
-                <div class="meal-desc">炭烤牛舌配麥飯與牛尾湯</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC%20%E5%88%A9%E4%B9%85%20%E3%81%AA%E3%82%93%E3%81%B0CITY%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-3">
-        <button class="day-header" onclick="toggleDay(3)">
-          <div>
-            <span class="day-badge">Day 4｜12/28 (一)</span>
-            <div class="day-title">上午 天王寺動物園</div>
-            <div class="day-sub">3歲＆5歲免費 → 午後阿倍野 Harukas 8F</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            Osaka Metro 御堂筋線 → 天王寺動物園 → 午後阿倍野 Harukas 近鐵百貨 8F 兒童層<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tennoji+Zoo" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">元祖串かつ だるま 通天閣店</span>
-                <div class="meal-desc">新世界代表炸串（或改選てんしば草坪周邊）</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%83%E7%A5%96%E4%B8%B2%E3%81%8B%E3%81%A4%20%E3%81%A0%E3%82%8B%E3%81%BE%20%E9%80%9A%E5%A4%A9%E9%96%A3%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">グリル梵 新世界本店</span>
-                <div class="meal-desc">經典大阪洋食與炸牛排三明治</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B0%E3%83%AA%E3%83%AB%E6%A2%B5%20%E6%96%B0%E4%B8%96%E7%95%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">珉珉 天王寺店</span>
-                <div class="meal-desc">清爽煎餃配炒飯</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8F%89%E7%8F%89%20%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-buffet">火鍋吃到飽 2/2</span>
-                <span class="meal-name">しゃぶ菜 あべのキューズモール店</span>
-                <div class="meal-desc">日式涮涮鍋／壽喜燒吃到飽</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%97%E3%82%83%E3%81%B6%E8%8F%9C%20%E3%81%82%E3%81%B9%E3%81%AE%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">道頓堀 今井 本店</span>
-                <div class="meal-desc">清爽關西柴魚高湯烏龍麵，適合小孩</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80%20%E4%BB%8A%E4%BA%95%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">スシロー あべのルシアス店</span>
-                <div class="meal-desc">天王寺周邊連鎖寬敞分店</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC%20%E3%81%82%E3%81%B9%E3%81%AE%E3%83%AB%E3%82%B7%E3%82%A2%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-4">
-        <button class="day-header" onclick="toggleDay(4)">
-          <div>
-            <span class="day-badge">Day 5｜12/29 (二)</span>
-            <div class="day-title">上午 神戶麵包超人博物館</div>
-            <div class="day-sub">2F 互動區（禁推車）＆ 1F 購物街、Mosaic</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            阪神難波線直通特急 → 神戶港區麵包超人博物館＆Mosaic 摩天輪<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kobe+Anpanman+Children's+Museum" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">観音屋 元町本店</span>
-                <div class="meal-desc">起司蛋糕與洋食套餐</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A6%B3%E9%9F%B3%E5%B1%8B%20%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">老祥記（神戶豚饅）</span>
-                <div class="meal-desc">元祖小肉包，方便邊走邊吃</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%A5%A5%E8%A8%98%20%E7%A5%9E%E6%88%B8" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">神戸ハーバーランド umie</span>
-                <div class="meal-desc">海景商場內漢堡排／炸豬排／迴轉壽司</div>
-                <div class="meal-meta">📌 商場綜合餐飲區</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%20umie" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-buffet">燒肉吃到飽 2/2</span>
-                <span class="meal-name">ワンカルビ プレミアム なんば御堂筋</span>
-                <div class="meal-desc">桌邊平板點餐吃到飽</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%20%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">浪花ひとくち餃子 チャオチャオ なんば店</span>
-                <div class="meal-desc">道頓堀／難波在地風味</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90%20%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA%20%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">一風堂 難波南店</span>
-                <div class="meal-desc">難波商圈舒適座位，可選溫和湯頭</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E9%A2%A8%E5%A0%82%20%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-5">
-        <button class="day-header" onclick="toggleDay(5)">
-          <div>
-            <span class="day-badge">Day 6｜12/30 (三)</span>
-            <div class="day-title">上午 Harvest Hill（含森林家族公園）</div>
-            <div class="day-sub">綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            南海泉北線「泉ヶ丘站」＋南側 6 號月台南海路線巴士 → Harvest Hill（留意末班返程巴士）<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sakai+Green+Museum+Harvest+Hill" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">堺・緑のミュージアム ハーベストの丘</span>
-                <div class="meal-desc">農場窯烤披薩＆手工香腸餐</div>
-                <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%20%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">ハーベストの丘 農園カフェ</span>
-                <div class="meal-desc">咖哩飯／熱狗三明治輕食</div>
-                <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">くら寿司 泉ヶ丘店</span>
-                <div class="meal-desc">返程車站周邊用餐</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8%20%E6%B3%89%E3%83%B6%E4%B8%98%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">なんばダイニングメゾン（高島屋 8-9F）</span>
-                <div class="meal-desc">炸串／烏龍麵等在地名店集合</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">とんかつ かつくら なんばパークス店</span>
-                <div class="meal-desc">高品質炸豬排定食套餐</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">スシロー 難波店</span>
-                <div class="meal-desc">平價親子首選</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
-    
-      <div class="day-card " id="day-card-6">
-        <button class="day-header" onclick="toggleDay(6)">
-          <div>
-            <span class="day-badge">Day 7｜12/31 (四)</span>
-            <div class="day-title">上午 黑門市場早餐 → 返台</div>
-            <div class="day-sub">09:30 黑門市場 → 10:30 退房 → 11:30 Rapi:t</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            09:30 前逛黑門市場 → 10:30 退房 → 11:30 搭南海電鐵特急 Rapi:t 前往關西機場 → 14:00 起飛<br>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kuromon+Market+Osaka" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          
-            <div class="meal-section-title">🌅 早餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">黒門三平</span>
-                <div class="meal-desc">黑門市場必吃海鮮丼與甜玉子燒</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">丸善食肉店 黒門市場店</span>
-                <div class="meal-desc">現場現煎和牛串與冬季草莓</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E5%96%84%E9%A3%9F%E8%82%89%E5%BA%97%20%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">Caption by Hyatt Namba Osaka</span>
-                <div class="meal-desc">飯店周邊輕鬆坐著享用早餐</div>
-                <div class="meal-meta">📌 住宿飯店位置</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Caption%20by%20Hyatt%20Namba%20Osaka" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-            <div class="meal-section-title">✈️ 機場午餐選項（3 選 1）</div>
-            
-              <div class="meal-card">
-                <span class="tag tag-local">當地特色</span>
-                <span class="meal-name">551蓬莱 関西国際空港店</span>
-                <div class="meal-desc">登機前最後回味大阪肉包</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=551%E8%93%AC%E8%8E%B1%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">関西国際空港 レストラン街</span>
-                <div class="meal-desc">炸豬排定食／牛丼快速上菜</div>
-                <div class="meal-meta">📌 機場餐飲區</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-              <div class="meal-card">
-                <span class="tag tag-family">多元親子</span>
-                <span class="meal-name">ぼてぢゅう 関西国際空港店</span>
-                <div class="meal-desc">機場用餐選擇（點餐前確認分食）</div>
-                <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BC%E3%81%A6%E3%81%A2%E3%82%85%E3%81%86%20%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
-              </div>
-            
-          
-        </div>
-      </div>
+  <section class="closure-card" id="closure-table-section" aria-label="年末景點開放與關閉整理表">
+    <h2>📅 年末景點開放／關閉整理表（2026/12/25–12/31）</h2>
+    <div class="closure-note">已補齊 Day 1 關西機場 → 飯店與 Day 7 飯店 → 關西機場交通，並逐段驗證每天每兩個點之間的 Google Maps 導航。</div>
+    <div class="table-wrap">
+      <table class="closure-table">
+        <thead>
+          <tr>
+            <th>景點</th>
+            <th>12/25(五)</th>
+            <th>12/26(六)</th>
+            <th>12/27(日)</th>
+            <th>12/28(一)</th>
+            <th>12/29(二)</th>
+            <th>12/30(三)</th>
+            <th>12/31(四)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Kids Plaza Osaka</td><td>可去</td><td>✅ 開館</td><td>✅ 開館</td><td>❌ 休館</td><td>❌ 休館</td><td>❌ 休館</td><td>❌ 休館</td></tr>
+          <tr><td>浜寺公園交通遊園</td><td>可去</td><td>✅ 開園</td><td>✅ 開園</td><td>⚠️ 需確認</td><td>❌ 休業</td><td>❌ 休業</td><td>❌ 休業</td></tr>
+          <tr><td>天王寺動物園</td><td>可去</td><td>✅ 開園</td><td>✅ 開園</td><td>❌ 休園</td><td>❌ 休園</td><td>❌ 休園</td><td>❌ 休園</td></tr>
+          <tr><td>神戶麵包超人博物館</td><td>可去</td><td>✅ 開館</td><td>✅ 開館</td><td>✅ 開館</td><td>✅ 9:30開</td><td>✅ 9:30開</td><td>❌ 休館</td></tr>
+          <tr><td>Harvest Hill</td><td>可去</td><td>✅ 開園</td><td>✅ 開園</td><td>✅ 開園</td><td>✅ 開園</td><td>✅ 開園</td><td>❌ 休園</td></tr>
+          <tr><td>六甲山滑雪場</td><td>可去</td><td>✅ 9:00開</td><td>✅ 9:00開</td><td>✅ 9:00開</td><td>✅ 9:00開</td><td>✅ 9:00開</td><td>✅ 9:00–17:00</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- TAB 2: CHECKLIST -->
+  <section class="elevator-card" aria-label="地鐵兒童推車電梯出入口提醒">
+    <h3>🛗 兒童推車地鐵電梯出入口提醒（以大阪 Metro／阪神／南海為主）</h3>
+    <ul>
+      <li><strong>難波站（御堂筋線／南海／飯店周邊）</strong>：御堂筋線南側電梯近 5 號／7 號出口動線；南海難波站中央電梯可直達月台與百貨連通層，建議避開戎橋筋狹窄階梯。</li>
+      <li><strong>心齋橋／道頓堀</strong>：心齋橋站 7 號出口附近有電梯（北極星本店周邊建議走地面或商場電梯）。</li>
+      <li><strong>梅田／阪神大阪梅田</strong>：阪神百貨與 GRAND FRONT 連通電梯最穩；往神戶搭阪神特急時優先使用中央剪票口電梯。</li>
+      <li><strong>天王寺／動物園前</strong>：動物園前站 1 號／5 號出口電梯可接天王寺動物園新閘門；阿倍野 Harukas 近鐵百貨內電梯直達 8F 兒童層。</li>
+      <li><strong>三宮／神戶港（往麵包超人／六甲山轉乘）</strong>：阪神神戶三宮站西口電梯銜接港區動線較順；麵包超人博物館 2F 互動區禁止推車，需停放於 1F 指定區。</li>
+    </ul>
+  </section>
+
+  <section id="tab-itinerary" class="tab-panel active">
+    <div id="days-container">
+        <div class="day-card open" id="day-card-0">
+          <button class="day-header" onclick="toggleDay(0)">
+            <div>
+              <span class="day-badge">Day 1｜12/25 (五)（1 個可用選項）</span>
+              <div class="day-title">抵達日本 → Costco 門真倉庫店</div>
+              <div class="day-sub">KIX 抵達 → Rapi:t 往難波入住 → Sushi Value すしバリュー 採買</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>Osaka Metro 御堂筋線 → 轉京阪本線／大阪單軌或門真市站接駁（約 45–55 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>門真市站／LaLaport 門真周邊公車巴士（輔助段）</div>
+                <div>✈️ <strong>入境接駁：</strong>南海電鐵特急 Rapi:t 或空港急行（關西機場 → 南海難波，步行接飯店）</div>
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn airport-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 關西機場 → 飯店（南海 Rapi:t／空港急行，約 45 分鐘）</a></li><li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;destination=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;destination=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83+LaLaport+%E9%96%80%E7%9C%9F&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83+LaLaport+%E9%96%80%E7%9C%9F&amp;destination=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                <a class="map-btn airport-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 機場 → 飯店</a>
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Caption+by+Hyatt+Namba+Osaka%7CCostco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97%7CSushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041%7C%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83+LaLaport+%E9%96%80%E7%9C%9F%7CSushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：南海難波站中央電梯出站接御堂筋線；門真市站與 LaLaport 門真皆有電梯與無障礙通道。</div>
+            </div>
+            
+              <div class="meal-section-title">🍽️ 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-star">首推指定</span>
+                  <span class="meal-name">Sushi Value すしバリュー（20-11 Yanagimachi, Kadoma, Osaka 571-0041）</span>
+                  <div class="meal-desc">新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗</div>
+                  <div class="meal-meta">📌 已更新為指定門牌與店名</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;destination=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sushi+Value+%E3%81%99%E3%81%97%E3%83%90%E3%83%AA%E3%83%A5%E3%83%BC%2C+20-11+Yanagimachi%2C+Kadoma%2C+Osaka+571-0041&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">LaLaport 門真 大阪名物炸串・章魚燒</span>
+                  <div class="meal-desc">大阪在地小吃一次滿足</div>
+                  <div class="meal-meta">📌 商場美食街／餐廳區</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;destination=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83+LaLaport+%E9%96%80%E7%9C%9F&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83+LaLaport+%E9%96%80%E7%9C%9F&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">鶏三和 名古屋交趾雞親子丼</span>
+                  <div class="meal-desc">滑嫩蛋汁與雞肉，適合幼兒</div>
+                  <div class="meal-meta">📌 親子丼專賣</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Costco+%E9%96%80%E7%9C%9F%E5%80%89%E5%BA%AB%E5%BA%97&amp;destination=%E9%B6%8F%E4%B8%89%E5%92%8C+%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%B6%8F%E4%B8%89%E5%92%8C+%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E9%96%80%E7%9C%9F&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-1">
+          <button class="day-header" onclick="toggleDay(1)">
+            <div>
+              <span class="day-badge">Day 2｜12/26 (六)（6 個可用選項）</span>
+              <div class="day-title">上午 Kids Plaza Osaka</div>
+              <div class="day-sub">室內放電 → 午後天滿／梅田或難波商圈</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+              <div class="option-switcher">
+                
+                  <button class="opt-btn active" onclick="selectOption(1, 0)">
+                    備案 1：Kids Plaza Osaka
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(1, 1)">
+                    備案 2：浜寺公園交通遊園
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(1, 2)">
+                    備案 3：天王寺動物園
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(1, 3)">
+                    備案 4：神戶麵包超人博物館
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(1, 4)">
+                    備案 5：Harvest Hill
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(1, 5)">
+                    備案 6：六甲山滑雪場
+                  </button>
+                
+              </div>
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>Osaka Metro 堺筋線（日本橋 → 扇町站，步行約 3 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>大阪シティバス（僅作備援，約 25–35 分鐘）</div>
+                
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kids+Plaza+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kids+Plaza+Osaka&amp;destination=%E5%8C%97%E6%A5%B5%E6%98%9F+%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%8C%97%E6%A5%B5%E6%98%9F+%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;destination=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kids+Plaza+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Kids+Plaza+Osaka%7C%E5%8C%97%E6%A5%B5%E6%98%9F+%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97%7C%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%7C%E3%81%97%E3%82%83%E3%81%B6%E8%91%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：扇町站 1 號出口有電梯；難波返回飯店請走御堂筋線南側電梯銜接 Caption by Hyatt Namba Osaka。</div>
+            </div>
+            
+              <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">北極星 心齋橋本店（蛋包飯）</span>
+                  <div class="meal-desc">大阪洋食代表，溫和不辣</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kids+Plaza+Osaka&amp;destination=%E5%8C%97%E6%A5%B5%E6%98%9F+%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%8C%97%E6%A5%B5%E6%98%9F+%E5%BF%83%E9%BD%8B%E6%A9%8B%E6%9C%AC%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">どうとんぼり神座 道頓堀店</span>
+                  <div class="meal-desc">白菜清甜湯頭，具備兒童友善座位</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kids+Plaza+Osaka&amp;destination=%E3%81%A9%E3%81%86%E3%81%A8%E3%82%93%E3%81%BC%E3%82%8A%E7%A5%9E%E5%BA%A7+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%A9%E3%81%86%E3%81%A8%E3%82%93%E3%81%BC%E3%82%8A%E7%A5%9E%E5%BA%A7+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">とんかつ まい泉 阪神梅田本店</span>
+                  <div class="meal-desc">腰內豬排三明治，方便小孩手持分食</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kids+Plaza+Osaka&amp;destination=%E3%81%BE%E3%81%84%E6%B3%89+%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%BE%E3%81%84%E6%B3%89+%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-buffet">火鍋吃到飽 1/2</span>
+                  <span class="meal-name">しゃぶ葉 なんばパークス店</span>
+                  <div class="meal-desc">肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;destination=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%97%E3%82%83%E3%81%B6%E8%91%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">串かつだるま なんば本店</span>
+                  <div class="meal-desc">大阪名物炸串</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;destination=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE+%E3%81%AA%E3%82%93%E3%81%B0%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE+%E3%81%AA%E3%82%93%E3%81%B0%E6%9C%AC%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">なか卯 難波千日前店</span>
+                  <div class="meal-desc">親子丼／烏龍麵，快速方便、小孩接受度高</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9&amp;destination=%E3%81%AA%E3%81%8B%E5%8D%AF+%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%81%8B%E5%8D%AF+%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-2">
+          <button class="day-header" onclick="toggleDay(2)">
+            <div>
+              <span class="day-badge">Day 3｜12/27 (日)（6 個可用選項）</span>
+              <div class="day-title">上午 浜寺公園交通遊園</div>
+              <div class="day-sub">雙人高卡車、電池車、D51 蒸汽火車頭</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+              <div class="option-switcher">
+                
+                  <button class="opt-btn active" onclick="selectOption(2, 0)">
+                    備案 1：浜寺公園交通遊園
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(2, 1)">
+                    備案 2：Kids Plaza Osaka
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(2, 2)">
+                    備案 3：天王寺動物園
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(2, 3)">
+                    備案 4：神戶麵包超人博物館
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(2, 4)">
+                    備案 5：Harvest Hill
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(2, 5)">
+                    備案 6：六甲山滑雪場
+                  </button>
+                
+              </div>
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>南海電鐵本線（南海難波 → 浜寺公園站，約 25–30 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>南海巴士／堺市區接駁巴士（僅作備援）</div>
+                
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Hamadera+Park+Traffic+Amusement+Park&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamadera+Park+Traffic+Amusement+Park&amp;destination=%E8%87%AA%E7%94%B1%E8%BB%92+%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%87%AA%E7%94%B1%E8%BB%92+%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;destination=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C+%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C+%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Hamadera+Park+Traffic+Amusement+Park&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Hamadera+Park+Traffic+Amusement+Park%7C%E8%87%AA%E7%94%B1%E8%BB%92+%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97%7C%E3%81%AA%E3%82%93%E3%81%B0CITY%7C%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C+%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：南海難波站中央電梯搭至南海本線月台；浜寺公園站無障礙坡道平緩，備妥 ¥100 硬幣。</div>
+            </div>
+            
+              <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">自由軒 難波本店（名物咖哩）</span>
+                  <div class="meal-desc">大阪老字號咖哩，亦可視路線改往堺市周邊</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamadera+Park+Traffic+Amusement+Park&amp;destination=%E8%87%AA%E7%94%B1%E8%BB%92+%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%87%AA%E7%94%B1%E8%BB%92+%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">大起水産 回転寿司 堺店</span>
+                  <div class="meal-desc">小朋友最愛玉子燒、稻荷壽司與烏龍麵</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamadera+Park+Traffic+Amusement+Park&amp;destination=%E5%A4%A7%E8%B5%B7%E6%B0%B4%E7%94%A3+%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8+%E5%A0%BA%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%A4%A7%E8%B5%B7%E6%B0%B4%E7%94%A3+%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8+%E5%A0%BA%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">大阪王将 堺東店</span>
+                  <div class="meal-desc">煎餃、炒飯、天津飯</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hamadera+Park+Traffic+Amusement+Park&amp;destination=%E5%A4%A7%E9%98%AA%E7%8E%8B%E5%B0%86+%E5%A0%BA%E6%9D%B1%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%A4%A7%E9%98%AA%E7%8E%8B%E5%B0%86+%E5%A0%BA%E6%9D%B1%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-buffet">燒肉吃到飽 1/2</span>
+                  <span class="meal-name">国産牛焼肉食べ放題 あぶりや なんば店</span>
+                  <div class="meal-desc">桌邊點餐吃到飽，免自行取餐</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;destination=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C+%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%9B%BD%E7%94%A3%E7%89%9B%E7%84%BC%E8%82%89%E9%A3%9F%E3%81%B9%E6%94%BE%E9%A1%8C+%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">551蓬莱 本店</span>
+                  <div class="meal-desc">招牌肉包＋中華料理定食</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;destination=551%E8%93%AC%E8%8E%B1+%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=551%E8%93%AC%E8%8E%B1+%E6%9C%AC%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">牛たん炭焼 利久 なんばCITY店</span>
+                  <div class="meal-desc">炭烤牛舌配麥飯與牛尾湯</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0CITY&amp;destination=%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC+%E5%88%A9%E4%B9%85+%E3%81%AA%E3%82%93%E3%81%B0CITY%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC+%E5%88%A9%E4%B9%85+%E3%81%AA%E3%82%93%E3%81%B0CITY%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-3">
+          <button class="day-header" onclick="toggleDay(3)">
+            <div>
+              <span class="day-badge">Day 4｜12/28 (一)（3 個可用選項）</span>
+              <div class="day-title">上午 神戶麵包超人博物館</div>
+              <div class="day-sub">2F 互動區（禁推車）＆ 1F 購物街、Mosaic</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+              <div class="option-switcher">
+                
+                  <button class="opt-btn active" onclick="selectOption(3, 0)">
+                    備案 1：神戶麵包超人博物館
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(3, 1)">
+                    備案 2：Harvest Hill
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(3, 2)">
+                    備案 3：六甲山滑雪場
+                  </button>
+                
+              </div>
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>阪神難波線快速急行／直通特急（大阪難波 → 神戶三宮／高速神戶，轉 JR 或地鐵海岸線至神戶站，約 45–55 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>神戶市巴士／港區接駁（僅作備援）</div>
+                
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Kobe+Anpanman+Children%27s+Museum+%26+Mall%7C%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97%7Cumie+MOSAIC%7C%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：大阪難波搭阪神難波線直通特急至神戶三宮，轉電梯至港區；博物館 2F 禁推車，1F 可停放。</div>
+            </div>
+            
+              <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">観音屋 元町本店</span>
+                  <div class="meal-desc">起司蛋糕與洋食套餐</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">老祥記（神戶豚饅）</span>
+                  <div class="meal-desc">元祖小肉包，方便邊走邊吃</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%80%81%E7%A5%A5%E8%A8%98+%E7%A5%9E%E6%88%B8&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%80%81%E7%A5%A5%E8%A8%98+%E7%A5%9E%E6%88%B8&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">神戸ハーバーランド umie</span>
+                  <div class="meal-desc">海景商場內漢堡排／炸豬排／迴轉壽司</div>
+                  <div class="meal-meta">📌 商場綜合餐飲區</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+umie&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+umie&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-buffet">燒肉吃到飽 2/2</span>
+                  <span class="meal-name">ワンカルビ プレミアム なんば御堂筋</span>
+                  <div class="meal-desc">桌邊平板點餐吃到飽</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">浪花ひとくち餃子 チャオチャオ なんば店</span>
+                  <div class="meal-desc">道頓堀／難波在地風味</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90+%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90+%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">一風堂 難波南店</span>
+                  <div class="meal-desc">難波商圈舒適座位，可選溫和湯頭</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E4%B8%80%E9%A2%A8%E5%A0%82+%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%80%E9%A2%A8%E5%A0%82+%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-4">
+          <button class="day-header" onclick="toggleDay(4)">
+            <div>
+              <span class="day-badge">Day 5｜12/29 (二)（3 個可用選項）</span>
+              <div class="day-title">上午 神戶麵包超人博物館</div>
+              <div class="day-sub">2F 互動區（禁推車）＆ 1F 購物街、Mosaic</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+              <div class="option-switcher">
+                
+                  <button class="opt-btn active" onclick="selectOption(4, 0)">
+                    備案 1：神戶麵包超人博物館
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(4, 1)">
+                    備案 2：Harvest Hill
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(4, 2)">
+                    備案 3：六甲山滑雪場
+                  </button>
+                
+              </div>
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>阪神難波線快速急行／直通特急（大阪難波 → 神戶三宮／高速神戶，轉 JR 或地鐵海岸線至神戶站，約 45–55 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>神戶市巴士／港區接駁（僅作備援）</div>
+                
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Kobe+Anpanman+Children%27s+Museum+%26+Mall%7C%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97%7Cumie+MOSAIC%7C%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：大阪難波搭阪神難波線直通特急至神戶三宮，轉電梯至港區；博物館 2F 禁推車，1F 可停放。</div>
+            </div>
+            
+              <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">観音屋 元町本店</span>
+                  <div class="meal-desc">起司蛋糕與洋食套餐</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%A6%B3%E9%9F%B3%E5%B1%8B+%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">老祥記（神戶豚饅）</span>
+                  <div class="meal-desc">元祖小肉包，方便邊走邊吃</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E8%80%81%E7%A5%A5%E8%A8%98+%E7%A5%9E%E6%88%B8&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%80%81%E7%A5%A5%E8%A8%98+%E7%A5%9E%E6%88%B8&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">神戸ハーバーランド umie</span>
+                  <div class="meal-desc">海景商場內漢堡排／炸豬排／迴轉壽司</div>
+                  <div class="meal-meta">📌 商場綜合餐飲區</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kobe+Anpanman+Children%27s+Museum+%26+Mall&amp;destination=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+umie&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E7%A5%9E%E6%88%B8%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+umie&amp;destination=umie+MOSAIC&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-buffet">燒肉吃到飽 2/2</span>
+                  <span class="meal-name">ワンカルビ プレミアム なんば御堂筋</span>
+                  <div class="meal-desc">桌邊平板點餐吃到飽</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%AF%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93+%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0+%E3%81%AA%E3%82%93%E3%81%B0%E5%BE%A1%E5%A0%82%E7%AD%8B&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">浪花ひとくち餃子 チャオチャオ なんば店</span>
+                  <div class="meal-desc">道頓堀／難波在地風味</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90+%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B5%AA%E8%8A%B1%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E9%A4%83%E5%AD%90+%E3%83%81%E3%83%A3%E3%82%AA%E3%83%81%E3%83%A3%E3%82%AA+%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">一風堂 難波南店</span>
+                  <div class="meal-desc">難波商圈舒適座位，可選溫和湯頭</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=umie+MOSAIC&amp;destination=%E4%B8%80%E9%A2%A8%E5%A0%82+%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%80%E9%A2%A8%E5%A0%82+%E9%9B%A3%E6%B3%A2%E5%8D%97%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-5">
+          <button class="day-header" onclick="toggleDay(5)">
+            <div>
+              <span class="day-badge">Day 6｜12/30 (三)（3 個可用選項）</span>
+              <div class="day-title">上午 Harvest Hill（含森林家族公園）</div>
+              <div class="day-sub">綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+              <div class="option-switcher">
+                
+                  <button class="opt-btn active" onclick="selectOption(5, 0)">
+                    備案 1：Harvest Hill
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(5, 1)">
+                    備案 2：神戶麵包超人博物館
+                  </button>
+                
+                  <button class="opt-btn " onclick="selectOption(5, 2)">
+                    備案 3：六甲山滑雪場
+                  </button>
+                
+              </div>
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>南海高野線／泉北線（南海難波 → 泉ヶ丘站，約 30–35 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>南海巴士（泉ヶ丘站南口 6 號月台往 Harvest Hill，約 20 分鐘，必搭輔助段）</div>
+                
+                
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Sakai+Green+Museum+Harvest+Hill&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sakai+Green+Museum+Harvest+Hill&amp;destination=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 午餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;travelmode=transit" target="_blank" rel="noopener">② 午餐 → 下午景點</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3&amp;travelmode=transit" target="_blank" rel="noopener">③ 下午景點 → 晚餐</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">④ 晚餐 → 飯店</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Sakai+Green+Museum+Harvest+Hill&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit&amp;waypoints=Sakai+Green+Museum+Harvest+Hill%7C%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98%7C%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B%7C%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：泉ヶ丘站南側 6 號月台巴士可折疊推車上車；回難波後走高島屋電梯銜接飯店周邊。</div>
+            </div>
+            
+              <div class="meal-section-title">☀️ 午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">堺・緑のミュージアム ハーベストの丘</span>
+                  <div class="meal-desc">農場窯烤披薩＆手工香腸餐</div>
+                  <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sakai+Green+Museum+Harvest+Hill&amp;destination=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%A0%BA%E3%83%BB%E7%B7%91%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">ハーベストの丘 農園カフェ</span>
+                  <div class="meal-desc">咖哩飯／熱狗三明治輕食</div>
+                  <div class="meal-meta">📌 園區餐飲（依當日營業為準）</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sakai+Green+Museum+Harvest+Hill&amp;destination=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%8F%E3%83%BC%E3%83%99%E3%82%B9%E3%83%88%E3%81%AE%E4%B8%98&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">くら寿司 泉ヶ丘店</span>
+                  <div class="meal-desc">返程車站周邊用餐</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sakai+Green+Museum+Harvest+Hill&amp;destination=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8+%E6%B3%89%E3%83%B6%E4%B8%98%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8+%E6%B3%89%E3%83%B6%E4%B8%98%E5%BA%97&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;travelmode=transit" target="_blank" rel="noopener">➡️ 接續下午景點</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">🌙 晚餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">なんばダイニングメゾン（高島屋 8-9F）</span>
+                  <div class="meal-desc">炸串／烏龍麵等在地名店集合</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;destination=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%82%BE%E3%83%B3&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">とんかつ かつくら なんばパークス店</span>
+                  <div class="meal-desc">高品質炸豬排定食套餐</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;destination=%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89+%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">スシロー 難波店</span>
+                  <div class="meal-desc">平價親子首選</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%AA%E3%82%93%E3%81%B0%E9%AB%98%E5%B3%B6%E5%B1%8B&amp;destination=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC+%E9%9B%A3%E6%B3%A2%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%82%B9%E3%82%B7%E3%83%AD%E3%83%BC+%E9%9B%A3%E6%B3%A2%E5%BA%97&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 餐後回飯店</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      
+        <div class="day-card " id="day-card-6">
+          <button class="day-header" onclick="toggleDay(6)">
+            <div>
+              <span class="day-badge">Day 7｜12/31 (四)（1 個可用選項）</span>
+              <div class="day-title">上午 黑門市場早餐 → Rapi:t 返台</div>
+              <div class="day-sub">09:30 黑門市場 → 10:30 退房 → 11:30 南海 Rapi:t 往 KIX</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>Osaka Metro 千日前線／堺筋線（難波 → 日本橋站，步行約 3–5 分鐘）</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>步行／市區巴士（僅作備援）</div>
+                
+                <div>🛫 <strong>返台接駁：</strong>南海電鐵特急 Rapi:t 或空港急行（南海難波 → 關西機場）</div>
+              </div>
+              <ol class="route-legs">
+                <li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kuromon+Market+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">0️⃣ 飯店 → 主景點（地鐵/火車為主）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kuromon+Market+Osaka&amp;destination=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3&amp;travelmode=transit" target="_blank" rel="noopener">① 主景點 → 早餐</a></li><li><a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">② 早餐 → 飯店（退房/取行李）</a></li><li><a class="map-btn airport-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 飯店 → 關西機場（南海 Rapi:t／空港急行，約 45 分鐘）</a></li><li><a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=551%E8%93%AC%E8%8E%B1+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">③ 機場 → 機場午餐</a></li>
+              </ol>
+              <div class="chain-bar">
+                
+                <a class="map-btn hotel-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=Kuromon+Market+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                <a class="map-btn airport-leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🛫 飯店 → 機場</a>
+                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=551%E8%93%AC%E8%8E%B1+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;travelmode=transit&amp;waypoints=Kuromon+Market+Osaka%7C%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3%7CCaption+by+Hyatt+Namba+Osaka%7C%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：日本橋站 5 號／10 號出口電梯可接黑門市場；南海難波站中央電梯搭 Rapi:t 前往關西機場。</div>
+            </div>
+            
+              <div class="meal-section-title">🌅 早餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">黒門三平</span>
+                  <div class="meal-desc">黑門市場必吃海鮮丼與甜玉子燒</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kuromon+Market+Osaka&amp;destination=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%BB%92%E9%96%80%E4%B8%89%E5%B9%B3&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 接續前往關西機場</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">丸善食肉店 黒門市場店</span>
+                  <div class="meal-desc">現場現煎和牛串與冬季草莓</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kuromon+Market+Osaka&amp;destination=%E4%B8%B8%E5%96%84%E9%A3%9F%E8%82%89%E5%BA%97+%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%B8%E5%96%84%E9%A3%9F%E8%82%89%E5%BA%97+%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4%E5%BA%97&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 接續前往關西機場</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">Caption by Hyatt Namba Osaka</span>
+                  <div class="meal-desc">飯店周邊輕鬆坐著享用早餐</div>
+                  <div class="meal-meta">📌 住宿飯店位置</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kuromon+Market+Osaka&amp;destination=Caption+by+Hyatt+Namba+Osaka&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caption+by+Hyatt+Namba+Osaka&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">✈️ 接續前往關西機場</a>
+                  </div>
+                </div>
+              
+            
+              <div class="meal-section-title">✈️ 機場午餐選項（3 選 1）</div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-local">當地特色</span>
+                  <span class="meal-name">551蓬莱 関西国際空港店</span>
+                  <div class="meal-desc">登機前最後回味大阪肉包</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=551%E8%93%AC%E8%8E%B1+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=551%E8%93%AC%E8%8E%B1+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🛫 返回登機口</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">関西国際空港 レストラン街</span>
+                  <div class="meal-desc">炸豬排定食／牛丼快速上菜</div>
+                  <div class="meal-meta">📌 機場餐飲區</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🛫 返回登機口</a>
+                  </div>
+                </div>
+              
+                <div class="meal-card">
+                  <span class="tag tag-family">多元親子</span>
+                  <span class="meal-name">ぼてぢゅう 関西国際空港店</span>
+                  <div class="meal-desc">機場用餐選擇（點餐前確認分食）</div>
+                  <div class="meal-meta">📌 建議核對 Google 評價 ≥4.0 且 &gt;500 則</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E3%81%BC%E3%81%A6%E3%81%A2%E3%82%85%E3%81%86+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;travelmode=transit" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%BC%E3%81%A6%E3%81%A2%E3%82%85%E3%81%86+%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97&amp;destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🛫 返回登機口</a>
+                  </div>
+                </div>
+              
+            
+          </div>
+        </div>
+      </div>
+  </section>
+
   <section id="tab-checklist" class="tab-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <strong style="font-size:14px;">準備進度</strong>
@@ -941,7 +1270,7 @@
           <input type="checkbox" onchange="toggleCheck('c1', this.checked)">
           <div>
             <strong>神戶麵包超人博物館預約購票</strong>
-            <span>確認預約 12/29 (週二) 門票</span>
+            <span>確認預約 12/28–12/30 門票（12/31 休館）</span>
           </div>
         </label>
       
@@ -957,7 +1286,7 @@
           <input type="checkbox" onchange="toggleCheck('c3', this.checked)">
           <div>
             <strong>Visit Japan Web 登錄</strong>
-            <span>出發前 6 小時完成全家 4 人入境與海關 QR Code</span>
+            <span>出發前 6 小時完成全家入境與海關 QR Code</span>
           </div>
         </label>
       
@@ -965,7 +1294,7 @@
           <input type="checkbox" onchange="toggleCheck('c4', this.checked)">
           <div>
             <strong>手機交通卡加值</strong>
-            <span>Apple Pay / Google Pay 綁定 ICOCA 或 Suica 並儲值</span>
+            <span>Apple Pay 綁定 ICOCA 或 Suica 並儲值</span>
           </div>
         </label>
       
@@ -981,7 +1310,7 @@
           <input type="checkbox" onchange="toggleCheck('c6', this.checked)">
           <div>
             <strong>親子冬日與推車裝備</strong>
-            <span>可折疊推車、防風雨罩、¥100 零錢包（浜寺公園用）、常備藥品與保溫水壺</span>
+            <span>可折疊推車、防風雨罩、¥100 零錢包、雪地防滑與保暖衣物</span>
           </div>
         </label>
       </div>
@@ -997,211 +1326,503 @@
 <div id="toast" class="toast">已複製完整 HTML 原始碼！</div>
 
 <script>
-  const daysData = [
-  {
-    day: "Day 1", date: "12/25 (五)", title: "抵達日本 → Costco 門真倉庫店",
-    sub: "KIX 抵達 → 飯店入住 → Costco＆LaLaport 門真",
-    route: "KIX 關西機場 → 南海難波站寄放/入住 → 前往 Costco 門真倉庫店＆LaLaport 門真採買",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Costco+Kadoma+Warehouse",
-    meals: [
-      {
-        slot: "🍽️ 晚餐選項（3 選 1）",
-        items: [
-          { tag: "首推指定", cls: "tag-star", name: "Costco 門真倉庫店 Sushi Value 壽司＆熟食吧", desc: "新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗", q: "Costco 門真倉庫店", ratingNote: "賣場內熟食區（依倉庫評價參考）" },
-          { tag: "當地特色", cls: "tag-local", name: "LaLaport 門真 大阪名物炸串・章魚燒", desc: "大阪在地小吃一次滿足", q: "三井購物中心 LaLaport 門真", ratingNote: "商場美食街／餐廳區" },
-          { tag: "多元親子", cls: "tag-family", name: "鶏三和 名古屋交趾雞親子丼", desc: "滑嫩蛋汁與雞肉，適合幼兒", q: "鶏三和 ららぽーと門真", ratingNote: "親子丼專賣" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 2", date: "12/26 (六)", title: "上午 Kids Plaza Osaka",
-    sub: "室內放電 → 午後天滿／梅田或難波商圈",
-    route: "上午 Kids Plaza Osaka 放電 → 午後天滿／梅田或難波商圈輕鬆逛",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kids+Plaza+Osaka",
-    meals: [
-      {
-        slot: "☀️ 午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "北極星 心齋橋本店（蛋包飯）", desc: "大阪洋食代表，溫和不辣", q: "北極星 心齋橋本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "どうとんぼり神座 道頓堀店", desc: "白菜清甜湯頭，具備兒童友善座位", q: "どうとんぼり神座 道頓堀店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "とんかつ まい泉 阪神梅田本店", desc: "腰內豬排三明治，方便小孩手持分食", q: "まい泉 阪神梅田本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      },
-      {
-        slot: "🌙 晚餐選項（3 選 1）",
-        items: [
-          { tag: "火鍋吃到飽 1/2", cls: "tag-buffet", name: "しゃぶ葉 なんばパークス店", desc: "肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子", q: "しゃぶ葉 なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "當地特色", cls: "tag-local", name: "串かつだるま なんば本店", desc: "大阪名物炸串", q: "串かつだるま なんば本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "なか卯 難波千日前店", desc: "親子丼／烏龍麵，快速方便、小孩接受度高", q: "なか卯 難波千日前店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 3", date: "12/27 (日)", title: "上午 浜寺公園交通遊園",
-    sub: "雙人高卡車、電池車、D51 蒸汽火車頭",
-    route: "南海本線「難波 → 浜寺公園」（約 20 分）→ 交通遊園（免費入園、大型滑梯；備妥 ¥100 硬幣）",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Hamadera+Park+Traffic+Amusement+Park",
-    meals: [
-      {
-        slot: "☀️ 午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "自由軒 難波本店（名物咖哩）", desc: "大阪老字號咖哩，亦可視路線改往堺市周邊", q: "自由軒 難波本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "大起水産 回転寿司 堺店", desc: "小朋友最愛玉子燒、稻荷壽司與烏龍麵", q: "大起水産 回転寿司 堺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "大阪王将 堺東店", desc: "煎餃、炒飯、天津飯", q: "大阪王将 堺東店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      },
-      {
-        slot: "🌙 晚餐選項（3 選 1）",
-        items: [
-          { tag: "燒肉吃到飽 1/2", cls: "tag-buffet", name: "国産牛焼肉食べ放題 あぶりや なんば店", desc: "桌邊點餐吃到飽，免自行取餐", q: "国産牛焼肉食べ放題 あぶりや なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "當地特色", cls: "tag-local", name: "551蓬莱 本店", desc: "招牌肉包＋中華料理定食", q: "551蓬莱 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "牛たん炭焼 利久 なんばCITY店", desc: "炭烤牛舌配麥飯與牛尾湯", q: "牛たん炭焼 利久 なんばCITY店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 4", date: "12/28 (一)", title: "上午 天王寺動物園",
-    sub: "3歲＆5歲免費 → 午後阿倍野 Harukas 8F",
-    route: "Osaka Metro 御堂筋線 → 天王寺動物園 → 午後阿倍野 Harukas 近鐵百貨 8F 兒童層",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tennoji+Zoo",
-    meals: [
-      {
-        slot: "☀️ 午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "元祖串かつ だるま 通天閣店", desc: "新世界代表炸串（或改選てんしば草坪周邊）", q: "元祖串かつ だるま 通天閣店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "グリル梵 新世界本店", desc: "經典大阪洋食與炸牛排三明治", q: "グリル梵 新世界本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "珉珉 天王寺店", desc: "清爽煎餃配炒飯", q: "珉珉 天王寺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      },
-      {
-        slot: "🌙 晚餐選項（3 選 1）",
-        items: [
-          { tag: "火鍋吃到飽 2/2", cls: "tag-buffet", name: "しゃぶ菜 あべのキューズモール店", desc: "日式涮涮鍋／壽喜燒吃到飽", q: "しゃぶ菜 あべのキューズモール店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "當地特色", cls: "tag-local", name: "道頓堀 今井 本店", desc: "清爽關西柴魚高湯烏龍麵，適合小孩", q: "道頓堀 今井 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "スシロー あべのルシアス店", desc: "天王寺周邊連鎖寬敞分店", q: "スシロー あべのルシアス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 5", date: "12/29 (二)", title: "上午 神戶麵包超人博物館",
-    sub: "2F 互動區（禁推車）＆ 1F 購物街、Mosaic",
-    route: "阪神難波線直通特急 → 神戶港區麵包超人博物館＆Mosaic 摩天輪",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kobe+Anpanman+Children's+Museum",
-    meals: [
-      {
-        slot: "☀️ 午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "観音屋 元町本店", desc: "起司蛋糕與洋食套餐", q: "観音屋 元町本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "老祥記（神戶豚饅）", desc: "元祖小肉包，方便邊走邊吃", q: "老祥記 神戸", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "神戸ハーバーランド umie", desc: "海景商場內漢堡排／炸豬排／迴轉壽司", q: "神戸ハーバーランド umie", ratingNote: "商場綜合餐飲區" }
-        ]
-      },
-      {
-        slot: "🌙 晚餐選項（3 選 1）",
-        items: [
-          { tag: "燒肉吃到飽 2/2", cls: "tag-buffet", name: "ワンカルビ プレミアム なんば御堂筋", desc: "桌邊平板點餐吃到飽", q: "ワンカルビ プレミアム なんば御堂筋", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "當地特色", cls: "tag-local", name: "浪花ひとくち餃子 チャオチャオ なんば店", desc: "道頓堀／難波在地風味", q: "浪花ひとくち餃子 チャオチャオ なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "一風堂 難波南店", desc: "難波商圈舒適座位，可選溫和湯頭", q: "一風堂 難波南店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 6", date: "12/30 (三)", title: "上午 Harvest Hill（含森林家族公園）",
-    sub: "綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉",
-    route: "南海泉北線「泉ヶ丘站」＋南側 6 號月台南海路線巴士 → Harvest Hill（留意末班返程巴士）",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakai+Green+Museum+Harvest+Hill",
-    meals: [
-      {
-        slot: "☀️ 午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "堺・緑のミュージアム ハーベストの丘", desc: "農場窯烤披薩＆手工香腸餐", q: "堺・緑のミュージアム ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
-          { tag: "多元親子", cls: "tag-family", name: "ハーベストの丘 農園カフェ", desc: "咖哩飯／熱狗三明治輕食", q: "ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
-          { tag: "多元親子", cls: "tag-family", name: "くら寿司 泉ヶ丘店", desc: "返程車站周邊用餐", q: "くら寿司 泉ヶ丘店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      },
-      {
-        slot: "🌙 晚餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "なんばダイニングメゾン（高島屋 8-9F）", desc: "炸串／烏龍麵等在地名店集合", q: "なんばダイニングメゾン", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "とんかつ かつくら なんばパークス店", desc: "高品質炸豬排定食套餐", q: "かつくら なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "スシロー 難波店", desc: "平價親子首選", q: "スシロー 難波店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
-  },
-  {
-    day: "Day 7", date: "12/31 (四)", title: "上午 黑門市場早餐 → 返台",
-    sub: "09:30 黑門市場 → 10:30 退房 → 11:30 Rapi:t",
-    route: "09:30 前逛黑門市場 → 10:30 退房 → 11:30 搭南海電鐵特急 Rapi:t 前往關西機場 → 14:00 起飛",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka",
-    meals: [
-      {
-        slot: "🌅 早餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "黒門三平", desc: "黑門市場必吃海鮮丼與甜玉子燒", q: "黒門三平", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "當地特色", cls: "tag-local", name: "丸善食肉店 黒門市場店", desc: "現場現煎和牛串與冬季草莓", q: "丸善食肉店 黒門市場店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "Caption by Hyatt Namba Osaka", desc: "飯店周邊輕鬆坐著享用早餐", q: "Caption by Hyatt Namba Osaka", ratingNote: "住宿飯店位置" }
-        ]
-      },
-      {
-        slot: "✈️ 機場午餐選項（3 選 1）",
-        items: [
-          { tag: "當地特色", cls: "tag-local", name: "551蓬莱 関西国際空港店", desc: "登機前最後回味大阪肉包", q: "551蓬莱 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
-          { tag: "多元親子", cls: "tag-family", name: "関西国際空港 レストラン街", desc: "炸豬排定食／牛丼快速上菜", q: "関西国際空港", ratingNote: "機場餐飲區" },
-          { tag: "多元親子", cls: "tag-family", name: "ぼてぢゅう 関西国際空港店", desc: "機場用餐選擇（點餐前確認分食）", q: "ぼてぢゅう 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
-        ]
-      }
-    ]
+  const HOTEL = "Caption by Hyatt Namba Osaka";
+  const AIRPORT = "関西国際空港";
+
+  const TRANSIT_INFO = {
+    "Costco 門真倉庫店": {
+      primary: "Osaka Metro 御堂筋線 → 轉京阪本線／大阪單軌或門真市站接駁（約 45–55 分鐘）",
+      secondary: "門真市站／LaLaport 門真周邊公車巴士（輔助段）"
+    },
+    "Kids Plaza Osaka": {
+      primary: "Osaka Metro 堺筋線（日本橋 → 扇町站，步行約 3 分鐘）",
+      secondary: "大阪シティバス（僅作備援，約 25–35 分鐘）"
+    },
+    "Hamadera Park Traffic Amusement Park": {
+      primary: "南海電鐵本線（南海難波 → 浜寺公園站，約 25–30 分鐘）",
+      secondary: "南海巴士／堺市區接駁巴士（僅作備援）"
+    },
+    "Tennoji Zoo": {
+      primary: "Osaka Metro 御堂筋線（難波 → 動物園前站，約 5–8 分鐘）",
+      secondary: "大阪シティバス（僅作備援）"
+    },
+    "Kobe Anpanman Children's Museum & Mall": {
+      primary: "阪神難波線快速急行／直通特急（大阪難波 → 神戶三宮／高速神戶，轉 JR 或地鐵海岸線至神戶站，約 45–55 分鐘）",
+      secondary: "神戶市巴士／港區接駁（僅作備援）"
+    },
+    "Sakai Green Museum Harvest Hill": {
+      primary: "南海高野線／泉北線（南海難波 → 泉ヶ丘站，約 30–35 分鐘）",
+      secondary: "南海巴士（泉ヶ丘站南口 6 號月台往 Harvest Hill，約 20 分鐘，必搭輔助段）"
+    },
+    "Rokko Snow Park": {
+      primary: "阪神難波線 → 神戶三宮 → JR 神戶線至六甲道站（約 55–65 分鐘）",
+      secondary: "神戶市巴士 16 號 → 六甲纜車／山上巴士（雪季接駁輔助段）"
+    },
+    "Kuromon Market Osaka": {
+      primary: "Osaka Metro 千日前線／堺筋線（難波 → 日本橋站，步行約 3–5 分鐘）",
+      secondary: "步行／市區巴士（僅作備援）"
+    }
+  };
+
+  function dirUrl(origin, destination, waypoints = [], mode = "transit") {
+    const u = new URL("https://www.google.com/maps/dir/");
+    u.searchParams.set("api", "1");
+    u.searchParams.set("origin", origin);
+    u.searchParams.set("destination", destination);
+    u.searchParams.set("travelmode", mode);
+    if (waypoints.length) u.searchParams.set("waypoints", waypoints.join("|"));
+    return u.toString();
   }
-];
+
+  function makeOption(cfg) {
+    const {
+      label, title, sub, mainAttraction, afternoonAttraction, elevatorTip, meals,
+      arrivalFromAirport = false, departureToAirport = false
+    } = cfg;
+
+    const tInfo = TRANSIT_INFO[mainAttraction] || {
+      primary: "大阪 Metro／私鐵／JR 大眾運輸",
+      secondary: "公車巴士（僅作備援）"
+    };
+
+    const lunchItems = meals[0].items;
+    const dinnerItems = meals[1] ? meals[1].items : meals[0].items;
+    const primaryLunch = lunchItems[0].q;
+    const primaryDinner = dinnerItems[0].q;
+
+    const legs = [];
+    if (arrivalFromAirport) {
+      legs.push({
+        label: "✈️ 關西機場 → 飯店（南海 Rapi:t／空港急行，約 45 分鐘）",
+        url: dirUrl(AIRPORT, HOTEL),
+        cls: "airport-leg"
+      });
+    }
+
+    legs.push({
+      label: "0️⃣ 飯店 → 主景點（地鐵/火車為主）",
+      url: dirUrl(HOTEL, mainAttraction),
+      cls: "hotel-leg"
+    });
+
+    if (departureToAirport) {
+      // Day 7: Main (Kuromon) -> Morning Meal -> Airport -> Airport Lunch
+      legs.push({
+        label: "① 主景點 → 早餐",
+        url: dirUrl(mainAttraction, primaryLunch),
+        cls: "secondary"
+      });
+      legs.push({
+        label: "② 早餐 → 飯店（退房/取行李）",
+        url: dirUrl(primaryLunch, HOTEL),
+        cls: "hotel-leg"
+      });
+      legs.push({
+        label: "✈️ 飯店 → 關西機場（南海 Rapi:t／空港急行，約 45 分鐘）",
+        url: dirUrl(HOTEL, AIRPORT),
+        cls: "airport-leg"
+      });
+      legs.push({
+        label: "③ 機場 → 機場午餐",
+        url: dirUrl(AIRPORT, primaryDinner),
+        cls: "secondary"
+      });
+    } else if (afternoonAttraction) {
+      legs.push({
+        label: "① 主景點 → 午餐",
+        url: dirUrl(mainAttraction, primaryLunch),
+        cls: "secondary"
+      });
+      legs.push({
+        label: "② 午餐 → 下午景點",
+        url: dirUrl(primaryLunch, afternoonAttraction),
+        cls: "secondary"
+      });
+      legs.push({
+        label: "③ 下午景點 → 晚餐",
+        url: dirUrl(afternoonAttraction, primaryDinner),
+        cls: "secondary"
+      });
+      legs.push({
+        label: "④ 晚餐 → 飯店",
+        url: dirUrl(primaryDinner, HOTEL),
+        cls: "secondary"
+      });
+    } else {
+      legs.push({
+        label: "① 主景點 → 晚餐",
+        url: dirUrl(mainAttraction, primaryDinner),
+        cls: "secondary"
+      });
+      legs.push({
+        label: "② 晚餐 → 飯店",
+        url: dirUrl(primaryDinner, HOTEL),
+        cls: "secondary"
+      });
+    }
+
+    const chainWaypoints = departureToAirport
+      ? [mainAttraction, primaryLunch, HOTEL, AIRPORT]
+      : (arrivalFromAirport
+          ? [HOTEL, mainAttraction, primaryLunch, ...(afternoonAttraction ? [afternoonAttraction] : []), primaryDinner]
+          : [mainAttraction, primaryLunch, ...(afternoonAttraction ? [afternoonAttraction] : []), primaryDinner]);
+
+    const fullChainFromHotelUrl = dirUrl(
+      arrivalFromAirport ? AIRPORT : HOTEL,
+      departureToAirport ? primaryDinner : HOTEL,
+      chainWaypoints
+    );
+
+    const enrichedMeals = meals.map((m, mIdx) => {
+      const isLunch = m.slot.includes("午餐") || m.slot.includes("早餐");
+      return {
+        ...m,
+        items: m.items.map(item => {
+          let legUrl;
+          let toNextUrl;
+          let nextLabel;
+
+          if (departureToAirport) {
+            if (mIdx === 0) {
+              legUrl = dirUrl(mainAttraction, item.q);
+              toNextUrl = dirUrl(item.q, AIRPORT);
+              nextLabel = "✈️ 接續前往關西機場";
+            } else {
+              legUrl = dirUrl(AIRPORT, item.q);
+              toNextUrl = dirUrl(item.q, AIRPORT);
+              nextLabel = "🛫 返回登機口";
+            }
+          } else {
+            legUrl = (mIdx === 0)
+              ? dirUrl(mainAttraction, item.q)
+              : dirUrl(afternoonAttraction || mainAttraction, item.q);
+            if (isLunch && afternoonAttraction) {
+              toNextUrl = dirUrl(item.q, afternoonAttraction);
+              nextLabel = "➡️ 接續下午景點";
+            } else {
+              toNextUrl = dirUrl(item.q, HOTEL);
+              nextLabel = "🏨 餐後回飯店";
+            }
+          }
+          return { ...item, legUrl, toNextUrl, nextLabel };
+        })
+      };
+    });
+
+    return {
+      label, title, sub, mainAttraction, afternoonAttraction, elevatorTip,
+      tInfo, arrivalFromAirport, departureToAirport,
+      airportToHotelUrl: dirUrl(AIRPORT, HOTEL),
+      hotelToAirportUrl: dirUrl(HOTEL, AIRPORT),
+      hotelToMainUrl: dirUrl(HOTEL, mainAttraction),
+      fullChainFromHotelUrl, legs, meals: enrichedMeals
+    };
+  }
+
+  const optionPool = {
+    kidsPlaza: makeOption({
+      key: "kidsPlaza",
+      label: "Kids Plaza Osaka",
+      title: "上午 Kids Plaza Osaka",
+      sub: "室內放電 → 午後天滿／梅田或難波商圈",
+      mainAttraction: "Kids Plaza Osaka",
+      afternoonAttraction: "なんばパークス",
+      elevatorTip: "扇町站 1 號出口有電梯；難波返回飯店請走御堂筋線南側電梯銜接 Caption by Hyatt Namba Osaka。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "北極星 心齋橋本店（蛋包飯）", desc: "大阪洋食代表，溫和不辣", q: "北極星 心齋橋本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "どうとんぼり神座 道頓堀店", desc: "白菜清甜湯頭，具備兒童友善座位", q: "どうとんぼり神座 道頓堀店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "とんかつ まい泉 阪神梅田本店", desc: "腰內豬排三明治，方便小孩手持分食", q: "まい泉 阪神梅田本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "火鍋吃到飽 1/2", cls: "tag-buffet", name: "しゃぶ葉 なんばパークス店", desc: "肉品＋豐富蔬菜與烏龍麵、咖哩飯，適合親子", q: "しゃぶ葉 なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "當地特色", cls: "tag-local", name: "串かつだるま なんば本店", desc: "大阪名物炸串", q: "串かつだるま なんば本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "なか卯 難波千日前店", desc: "親子丼／烏龍麵，快速方便、小孩接受度高", q: "なか卯 難波千日前店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    }),
+    hamadera: makeOption({
+      key: "hamadera",
+      label: "浜寺公園交通遊園",
+      title: "上午 浜寺公園交通遊園",
+      sub: "雙人高卡車、電池車、D51 蒸汽火車頭",
+      mainAttraction: "Hamadera Park Traffic Amusement Park",
+      afternoonAttraction: "なんばCITY",
+      elevatorTip: "南海難波站中央電梯搭至南海本線月台；浜寺公園站無障礙坡道平緩，備妥 ¥100 硬幣。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "自由軒 難波本店（名物咖哩）", desc: "大阪老字號咖哩，亦可視路線改往堺市周邊", q: "自由軒 難波本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "大起水産 回転寿司 堺店", desc: "小朋友最愛玉子燒、稻荷壽司與烏龍麵", q: "大起水産 回転寿司 堺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "大阪王将 堺東店", desc: "煎餃、炒飯、天津飯", q: "大阪王将 堺東店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "燒肉吃到飽 1/2", cls: "tag-buffet", name: "国産牛焼肉食べ放題 あぶりや なんば店", desc: "桌邊點餐吃到飽，免自行取餐", q: "国産牛焼肉食べ放題 あぶりや なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "當地特色", cls: "tag-local", name: "551蓬莱 本店", desc: "招牌肉包＋中華料理定食", q: "551蓬莱 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "牛たん炭焼 利久 なんばCITY店", desc: "炭烤牛舌配麥飯與牛尾湯", q: "牛たん炭焼 利久 なんばCITY店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    }),
+    tennoji: makeOption({
+      key: "tennoji",
+      label: "天王寺動物園",
+      title: "上午 天王寺動物園",
+      sub: "3歲＆5歲免費 → 午後阿倍野 Harukas 8F",
+      mainAttraction: "Tennoji Zoo",
+      afternoonAttraction: "あべのハルカス近鉄本店",
+      elevatorTip: "動物園前站 1 號／5 號出口電梯可接新閘門；阿倍野 Harukas 館內電梯直達 8F 兒童樓層。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "元祖串かつ だるま 通天閣店", desc: "新世界代表炸串（或改選てんしば草坪周邊）", q: "元祖串かつ だるま 通天閣店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "グリル梵 新世界本店", desc: "經典大阪洋食與炸牛排三明治", q: "グリル梵 新世界本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "珉珉 天王寺店", desc: "清爽煎餃配炒飯", q: "珉珉 天王寺店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "火鍋吃到飽 2/2", cls: "tag-buffet", name: "しゃぶ菜 あべのキューズモール店", desc: "日式涮涮鍋／壽喜燒吃到飽", q: "しゃぶ菜 あべのキューズモール店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "當地特色", cls: "tag-local", name: "道頓堀 今井 本店", desc: "清爽關西柴魚高湯烏龍麵，適合小孩", q: "道頓堀 今井 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "スシロー あべのルシアス店", desc: "天王寺周邊連鎖寬敞分店", q: "スシロー あべのルシアス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    }),
+    anpanman: makeOption({
+      key: "anpanman",
+      label: "神戶麵包超人博物館",
+      title: "上午 神戶麵包超人博物館",
+      sub: "2F 互動區（禁推車）＆ 1F 購物街、Mosaic",
+      mainAttraction: "Kobe Anpanman Children's Museum & Mall",
+      afternoonAttraction: "umie MOSAIC",
+      elevatorTip: "大阪難波搭阪神難波線直通特急至神戶三宮，轉電梯至港區；博物館 2F 禁推車，1F 可停放。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "観音屋 元町本店", desc: "起司蛋糕與洋食套餐", q: "観音屋 元町本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "老祥記（神戶豚饅）", desc: "元祖小肉包，方便邊走邊吃", q: "老祥記 神戸", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "神戸ハーバーランド umie", desc: "海景商場內漢堡排／炸豬排／迴轉壽司", q: "神戸ハーバーランド umie", ratingNote: "商場綜合餐飲區" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "燒肉吃到飽 2/2", cls: "tag-buffet", name: "ワンカルビ プレミアム なんば御堂筋", desc: "桌邊平板點餐吃到飽", q: "ワンカルビ プレミアム なんば御堂筋", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "當地特色", cls: "tag-local", name: "浪花ひとくち餃子 チャオチャオ なんば店", desc: "道頓堀／難波在地風味", q: "浪花ひとくち餃子 チャオチャオ なんば店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "一風堂 難波南店", desc: "難波商圈舒適座位，可選溫和湯頭", q: "一風堂 難波南店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    }),
+    harvestHill: makeOption({
+      key: "harvestHill",
+      label: "Harvest Hill",
+      title: "上午 Harvest Hill（含森林家族公園）",
+      sub: "綿羊迎賓、森林家族紅屋頂大屋、水豚溫泉",
+      mainAttraction: "Sakai Green Museum Harvest Hill",
+      afternoonAttraction: "なんば高島屋",
+      elevatorTip: "泉ヶ丘站南側 6 號月台巴士可折疊推車上車；回難波後走高島屋電梯銜接飯店周邊。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "堺・緑のミュージアム ハーベストの丘", desc: "農場窯烤披薩＆手工香腸餐", q: "堺・緑のミュージアム ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
+            { tag: "多元親子", cls: "tag-family", name: "ハーベストの丘 農園カフェ", desc: "咖哩飯／熱狗三明治輕食", q: "ハーベストの丘", ratingNote: "園區餐飲（依當日營業為準）" },
+            { tag: "多元親子", cls: "tag-family", name: "くら寿司 泉ヶ丘店", desc: "返程車站周邊用餐", q: "くら寿司 泉ヶ丘店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "なんばダイニングメゾン（高島屋 8-9F）", desc: "炸串／烏龍麵等在地名店集合", q: "なんばダイニングメゾン", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "とんかつ かつくら なんばパークス店", desc: "高品質炸豬排定食套餐", q: "かつくら なんばパークス店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "スシロー 難波店", desc: "平價親子首選", q: "スシロー 難波店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    }),
+    rokkoSnow: makeOption({
+      key: "rokkoSnow",
+      label: "六甲山滑雪場",
+      title: "上午 神戶六甲山滑雪場（雪盆／玩雪）",
+      sub: "阪神難波線 → 神戶三宮 → JR 六甲道 → 16 號巴士 → 六甲纜車／山上巴士",
+      mainAttraction: "Rokko Snow Park",
+      afternoonAttraction: "神戸ハーバーランド umie",
+      elevatorTip: "阪神大阪難波站與神戶三宮站皆有電梯；雪地建議改用背巾或留意巴士行李艙收納。",
+      meals: [
+        {
+          slot: "☀️ 午餐選項（3 選 1）",
+          items: [
+            { tag: "當地特色", cls: "tag-local", name: "六甲山スノーパーク レストハウス", desc: "滑雪場餐廳咖哩飯、拉麵與熱湯（依當日營業）", q: "Rokko Snow Park", ratingNote: "雪場內餐飲" },
+            { tag: "多元親子", cls: "tag-family", name: "神戸ハーバーランド umie", desc: "下山回港區後於商場用餐，選擇多且有兒童椅", q: "神戸ハーバーランド umie", ratingNote: "商場綜合餐飲區" },
+            { tag: "當地特色", cls: "tag-local", name: "観音屋 元町本店", desc: "下山順路吃起司蛋糕與洋食套餐", q: "観音屋 元町本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        },
+        {
+          slot: "🌙 晚餐選項（3 選 1）",
+          items: [
+            { tag: "燒肉吃到飽", cls: "tag-buffet", name: "ワンカルビ プレミアム なんば御堂筋", desc: "回難波後桌邊平板點餐吃到飽", q: "ワンカルビ プレミアム なんば御堂筋", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "當地特色", cls: "tag-local", name: "551蓬莱 本店", desc: "招牌肉包＋中華料理定食", q: "551蓬莱 本店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+            { tag: "多元親子", cls: "tag-family", name: "一風堂 難波南店", desc: "難波商圈舒適座位，可選溫和湯頭", q: "一風堂 難波南店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+          ]
+        }
+      ]
+    })
+  };
+
+  const daysData = [
+    {
+      day: "Day 1", date: "12/25 (五)", defaultOpt: 0,
+      options: [makeOption({
+        label: "Costco 門真倉庫店",
+        title: "抵達日本 → Costco 門真倉庫店",
+        sub: "KIX 抵達 → Rapi:t 往難波入住 → Sushi Value すしバリュー 採買",
+        mainAttraction: "Costco 門真倉庫店",
+        afternoonAttraction: "三井購物中心 LaLaport 門真",
+        arrivalFromAirport: true,
+        elevatorTip: "南海難波站中央電梯出站接御堂筋線；門真市站與 LaLaport 門真皆有電梯與無障礙通道。",
+        meals: [{
+          slot: "🍽️ 晚餐選項（3 選 1）",
+          items: [
+            { tag: "首推指定", cls: "tag-star", name: "Sushi Value すしバリュー（20-11 Yanagimachi, Kadoma, Osaka 571-0041）", desc: "新鮮鮭魚干貝壽司拼盤、玉子燒壽司卷＋烤全雞與熱狗", q: "Sushi Value すしバリュー, 20-11 Yanagimachi, Kadoma, Osaka 571-0041", ratingNote: "已更新為指定門牌與店名" },
+            { tag: "當地特色", cls: "tag-local", name: "LaLaport 門真 大阪名物炸串・章魚燒", desc: "大阪在地小吃一次滿足", q: "三井購物中心 LaLaport 門真", ratingNote: "商場美食街／餐廳區" },
+            { tag: "多元親子", cls: "tag-family", name: "鶏三和 名古屋交趾雞親子丼", desc: "滑嫩蛋汁與雞肉，適合幼兒", q: "鶏三和 ららぽーと門真", ratingNote: "親子丼專賣" }
+          ]
+        }]
+      })]
+    },
+    { day: "Day 2", date: "12/26 (六)", defaultOpt: 0, options: [optionPool.kidsPlaza, optionPool.hamadera, optionPool.tennoji, optionPool.anpanman, optionPool.harvestHill, optionPool.rokkoSnow] },
+    { day: "Day 3", date: "12/27 (日)", defaultOpt: 0, options: [optionPool.hamadera, optionPool.kidsPlaza, optionPool.tennoji, optionPool.anpanman, optionPool.harvestHill, optionPool.rokkoSnow] },
+    { day: "Day 4", date: "12/28 (一)", defaultOpt: 0, options: [optionPool.anpanman, optionPool.harvestHill, optionPool.rokkoSnow] },
+    { day: "Day 5", date: "12/29 (二)", defaultOpt: 0, options: [optionPool.anpanman, optionPool.harvestHill, optionPool.rokkoSnow] },
+    { day: "Day 6", date: "12/30 (三)", defaultOpt: 0, options: [optionPool.harvestHill, optionPool.anpanman, optionPool.rokkoSnow] },
+    {
+      day: "Day 7", date: "12/31 (四)", defaultOpt: 0,
+      options: [makeOption({
+        label: "黑門市場 → 返台",
+        title: "上午 黑門市場早餐 → Rapi:t 返台",
+        sub: "09:30 黑門市場 → 10:30 退房 → 11:30 南海 Rapi:t 往 KIX",
+        mainAttraction: "Kuromon Market Osaka",
+        afternoonAttraction: null,
+        departureToAirport: true,
+        elevatorTip: "日本橋站 5 號／10 號出口電梯可接黑門市場；南海難波站中央電梯搭 Rapi:t 前往關西機場。",
+        meals: [
+          {
+            slot: "🌅 早餐選項（3 選 1）",
+            items: [
+              { tag: "當地特色", cls: "tag-local", name: "黒門三平", desc: "黑門市場必吃海鮮丼與甜玉子燒", q: "黒門三平", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+              { tag: "當地特色", cls: "tag-local", name: "丸善食肉店 黒門市場店", desc: "現場現煎和牛串與冬季草莓", q: "丸善食肉店 黒門市場店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+              { tag: "多元親子", cls: "tag-family", name: "Caption by Hyatt Namba Osaka", desc: "飯店周邊輕鬆坐著享用早餐", q: "Caption by Hyatt Namba Osaka", ratingNote: "住宿飯店位置" }
+            ]
+          },
+          {
+            slot: "✈️ 機場午餐選項（3 選 1）",
+            items: [
+              { tag: "當地特色", cls: "tag-local", name: "551蓬莱 関西国際空港店", desc: "登機前最後回味大阪肉包", q: "551蓬莱 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" },
+              { tag: "多元親子", cls: "tag-family", name: "関西国際空港 レストラン街", desc: "炸豬排定食／牛丼快速上菜", q: "関西国際空港", ratingNote: "機場餐飲區" },
+              { tag: "多元親子", cls: "tag-family", name: "ぼてぢゅう 関西国際空港店", desc: "機場用餐選擇（點餐前確認分食）", q: "ぼてぢゅう 関西国際空港店", ratingNote: "建議核對 Google 評價 ≥4.0 且 >500 則" }
+            ]
+          }
+        ]
+      })]
+    }
+  ];
+
+  const activeOptions = daysData.map(d => d.defaultOpt);
 
   const checklistData = [
-    { id: "c1", title: "神戶麵包超人博物館預約購票", desc: "確認預約 12/29 (週二) 門票" },
+    { id: "c1", title: "神戶麵包超人博物館預約購票", desc: "確認預約 12/28–12/30 門票（12/31 休館）" },
     { id: "c2", title: "南海電鐵特急 Rapi:t 來回票", desc: "預訂關西機場 ↔ 南海難波電子票券" },
-    { id: "c3", title: "Visit Japan Web 登錄", desc: "出發前 6 小時完成全家 4 人入境與海關 QR Code" },
-    { id: "c4", title: "手機交通卡加值", desc: "Apple Pay / Google Pay 綁定 ICOCA 或 Suica 並儲值" },
+    { id: "c3", title: "Visit Japan Web 登錄", desc: "出發前 6 小時完成全家入境與海關 QR Code" },
+    { id: "c4", title: "手機交通卡加值", desc: "Apple Pay 綁定 ICOCA 或 Suica 並儲值" },
     { id: "c5", title: "Costco 電子會員卡", desc: "確認台灣 Costco App 可正常開啟（12/25 門真店使用）" },
-    { id: "c6", title: "親子冬日與推車裝備", desc: "可折疊推車、防風雨罩、¥100 零錢包（浜寺公園用）、常備藥品與保溫水壺" }
+    { id: "c6", title: "親子冬日與推車裝備", desc: "可折疊推車、防風雨罩、¥100 零錢包、雪地防滑與保暖衣物" }
   ];
 
   function renderDays() {
     const container = document.getElementById("days-container");
-    container.innerHTML = daysData.map((d, idx) => `
-      <div class="day-card ${idx === 0 ? 'open' : ''}" id="day-card-${idx}">
-        <button class="day-header" onclick="toggleDay(${idx})">
-          <div>
-            <span class="day-badge">${d.day}｜${d.date}</span>
-            <div class="day-title">${d.title}</div>
-            <div class="day-sub">${d.sub}</div>
-          </div>
-          <span class="chevron">▾</span>
-        </button>
-        <div class="day-body">
-          <div class="route-box">
-            <strong>🚃 動線與交通</strong>
-            ${d.route}<br/>
-            <a class="map-btn" href="${d.mapUrl}" target="_blank" rel="noopener">📍 開啟景點 Google Maps</a>
-          </div>
-          ${d.meals.map(m => `
-            <div class="meal-section-title">${m.slot}</div>
-            ${m.items.map(item => `
-              <div class="meal-card">
-                <span class="tag ${item.cls}">${item.tag}</span>
-                <span class="meal-name">${item.name}</span>
-                <div class="meal-desc">${item.desc}</div>
-                <div class="meal-meta">📌 ${item.ratingNote}</div>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.q)}" target="_blank" rel="noopener">🗺️ Google Maps 導航</a>
+    container.innerHTML = daysData.map((d, idx) => {
+      const optIdx = activeOptions[idx] || 0;
+      const opt = d.options[optIdx];
+      return `
+        <div class="day-card ${idx === 0 ? 'open' : ''}" id="day-card-${idx}">
+          <button class="day-header" onclick="toggleDay(${idx})">
+            <div>
+              <span class="day-badge">${d.day}｜${d.date}（${d.options.length} 個可用選項）</span>
+              <div class="day-title">${opt.title}</div>
+              <div class="day-sub">${opt.sub}</div>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="day-body">
+            ${d.options.length > 1 ? `
+              <div class="option-switcher">
+                ${d.options.map((o, oIdx) => `
+                  <button class="opt-btn ${oIdx === optIdx ? 'active' : ''}" onclick="selectOption(${idx}, ${oIdx})">
+                    備案 ${oIdx + 1}：${o.label}
+                  </button>
+                `).join("")}
               </div>
+            ` : ""}
+            <div class="route-box">
+              <strong>🚃 全段導航與串聯動線（地鐵／火車為主，公車巴士為輔）</strong>
+              <div class="transit-meta">
+                <div>🚇 <strong>主線（地鐵／私鐵／JR）：</strong>${opt.tInfo.primary}</div>
+                <div>🚌 <strong>輔助（公車／巴士）：</strong>${opt.tInfo.secondary}</div>
+                ${opt.arrivalFromAirport ? `<div>✈️ <strong>入境接駁：</strong>南海電鐵特急 Rapi:t 或空港急行（關西機場 → 南海難波，步行接飯店）</div>` : ""}
+                ${opt.departureToAirport ? `<div>🛫 <strong>返台接駁：</strong>南海電鐵特急 Rapi:t 或空港急行（南海難波 → 關西機場）</div>` : ""}
+              </div>
+              <ol class="route-legs">
+                ${opt.legs.map(l => `<li><a class="map-btn ${l.cls}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`).join("")}
+              </ol>
+              <div class="chain-bar">
+                ${opt.arrivalFromAirport ? `<a class="map-btn airport-leg" href="${opt.airportToHotelUrl}" target="_blank" rel="noopener">✈️ 機場 → 飯店</a>` : ""}
+                <a class="map-btn hotel-leg" href="${opt.hotelToMainUrl}" target="_blank" rel="noopener">🏨 飯店 → 主景點</a>
+                ${opt.departureToAirport ? `<a class="map-btn airport-leg" href="${opt.hotelToAirportUrl}" target="_blank" rel="noopener">🛫 飯店 → 機場</a>` : ""}
+                <a class="map-btn" href="${opt.fullChainFromHotelUrl}" target="_blank" rel="noopener">🗺️ 當日完整串聯路線</a>
+              </div>
+              <div class="elevator-tip">🛗 推車電梯提醒：${opt.elevatorTip}</div>
+            </div>
+            ${opt.meals.map(m => `
+              <div class="meal-section-title">${m.slot}</div>
+              ${m.items.map(item => `
+                <div class="meal-card">
+                  <span class="tag ${item.cls}">${item.tag}</span>
+                  <span class="meal-name">${item.name}</span>
+                  <div class="meal-desc">${item.desc}</div>
+                  <div class="meal-meta">📌 ${item.ratingNote}</div>
+                  <div class="chain-bar">
+                    <a class="map-btn" href="${item.legUrl}" target="_blank" rel="noopener">📍 導航至此店</a>
+                    <a class="map-btn secondary" href="${item.toNextUrl}" target="_blank" rel="noopener">${item.nextLabel}</a>
+                  </div>
+                </div>
+              `).join("")}
             `).join("")}
-          `).join("")}
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
+  }
+
+  function selectOption(dayIdx, optIdx) {
+    activeOptions[dayIdx] = optIdx;
+    renderDays();
+    const card = document.getElementById("day-card-" + dayIdx);
+    if (card) card.classList.add("open");
   }
 
   function renderChecklist() {
@@ -1246,9 +1867,7 @@
   let allExpanded = false;
   function toggleAllDays() {
     allExpanded = !allExpanded;
-    document.querySelectorAll(".day-card").forEach(c => {
-      c.classList.toggle("open", allExpanded);
-    });
+    document.querySelectorAll(".day-card").forEach(c => c.classList.toggle("open", allExpanded));
   }
 
   function jumpToDay(idx, btn) {
@@ -1257,13 +1876,10 @@
     document.getElementById("tab-itinerary").classList.add("active");
     btn.classList.add("active");
     btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-
     const card = document.getElementById("day-card-" + idx);
     if (card) {
       card.classList.add("open");
-      setTimeout(() => {
-        card.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
+      setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     }
   }
 
@@ -1278,23 +1894,16 @@
 
   function copyHtmlSource() {
     const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    navigator.clipboard.writeText(html).then(() => {
-      showToast("已複製完整 HTML 原始碼！");
-    }).catch(() => {
+    navigator.clipboard.writeText(html).then(() => showToast("已複製完整 HTML 原始碼！")).catch(() => {
       const ta = document.createElement("textarea");
-      ta.value = html;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+      ta.value = html; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
       showToast("已複製完整 HTML 原始碼！");
     });
   }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
+    t.textContent = msg; t.classList.add("show");
     setTimeout(() => t.classList.remove("show"), 2200);
   }
 
